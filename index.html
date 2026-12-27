@@ -1,0 +1,2322 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11151D">
+<meta name="color-scheme" content="dark">
+<title>COSYNOTE · 사주·명리 살롱</title>
+<style>
+/* ==========================================================================
+   COSYNOTE · 사주·명리 살롱 — own-look
+
+   이 페이지가 될 수 있는 것 세 가지 (재료도 색도 서로 다르게):
+   1) 누런 한지에 먹으로 적은 사주 메모장 — 크림색 종이 + 먹빛 잉크.
+      흔한 "운세 노트" 앱 그대로라 이 살롱만의 것이 되지 못한다.
+   2) 보랏빛 밤하늘의 신비 점집 — 짙은 보라 + 네온 라벤더 + 별.
+      흔한 타로·미신 앱의 상투적인 인상이고, Ceci(CECI)의 절제된 공예 감각과 맞지 않는다.
+   3) 칠보 나전 옻칠 사주함 — 깊은 먹빛 칠기(#11151D) 바탕 위에
+      금박 헤어라인(#DEC07A), 주홍 인주 도장(#C94A38), 은은한 청자빛(#A7BDB4).
+      사주함(명리 노트·점사 카드·출석 도장)은 실제로 옻칠 상자에 금박과 나전을
+      입힌 물건처럼 다뤄야 한다. 금속공예·주얼리 창작자 CECI의 살롱다운 선택.
+
+   고른 것: 3) 칠보 나전 옻칠 사주함.
+   바탕색: 깊은 먹빛 칠기 #11151D (카드는 한 겹 밝은 칠판 #161B25~#1C2330).
+   놓는 방식: 상자 뚜껑처럼 얇은 금박 헤어라인으로 칸을 나누고,
+   카드·도장·선(線)에만 금박과 인주를 아껴 쓴다. 제목은 Hahmlet, 본문은 Pretendard,
+   라틴 문자·숫자(COSYNOTE, 2027, 01)만 Bodoni Moda.
+   ========================================================================== */
+
+:root {
+  --lacquer: #11151D;
+  --lacquer-2: #161B25;
+  --lacquer-3: #1C2330;
+  --lacquer-4: #222A38;
+  --ink: #0D1118;
+  --gold: #DEC07A;
+  --gold-dim: rgba(222, 192, 122, 0.45);
+  --gold-faint: rgba(222, 192, 122, 0.16);
+  --seal: #C94A38;
+  --seal-text: #FFF8EF;
+  --celadon: #A7BDB4;
+  --cream: #F2EBDD;
+  --soft: #D8D2C5;
+  --muted: #A9AA9E;
+  --line: rgba(222, 192, 122, 0.22);
+  --line-soft: rgba(222, 192, 122, 0.12);
+  --serif: "Hahmlet", "AppleMyungjo", "Noto Serif CJK KR", "Noto Serif KR", Georgia, serif;
+  --latin: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans CJK KR", "Noto Sans KR", sans-serif;
+  --r: 18px;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; overflow-x: hidden; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  max-width: 100%;
+  overflow-x: clip; /* sticky 상단 뚜껑을 망가뜨리지 않으면서 가로 넘침만 자른다 */
+  color: var(--cream);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(120% 55% at 50% -8%, rgba(167, 189, 180, 0.09), transparent 62%),
+    radial-gradient(90% 45% at 100% 108%, rgba(222, 192, 122, 0.06), transparent 60%),
+    var(--lacquer);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  padding-bottom: calc(92px + env(safe-area-inset-bottom));
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+a { color: inherit; }
+h1, h2, h3, p, ol, ul { margin: 0; }
+
+/* ---------- 상단 뚜껑 (sticky top bar) ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding-top: env(safe-area-inset-top);
+  background: rgba(17, 21, 29, 0.88);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line-soft);
+}
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 56px;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+.brand { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.brand-latin {
+  font-family: var(--latin);
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: 0.24em;
+  color: var(--gold);
+  white-space: nowrap;
+}
+.brand-sub {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.03em;
+  color: var(--cream);
+  white-space: nowrap;
+}
+.brand-seal {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--seal);
+  color: var(--seal-text);
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1;
+  border-radius: 6px;
+  transform: rotate(-4deg);
+  box-shadow: inset 0 0 0 1.5px var(--seal), inset 0 0 0 2.5px rgba(255, 248, 239, 0.82);
+  user-select: none;
+}
+
+/* ---------- 레이아웃 ---------- */
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 4px 18px 24px;
+}
+.panel { display: flex; flex-direction: column; gap: 14px; padding: 20px 0 12px; outline: none; min-width: 0; }
+.panel > * { min-width: 0; max-width: 100%; }
+.panel-head { padding: 2px 2px 4px; }
+.panel-head h1 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(27px, 7.6vw, 34px);
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+  color: var(--cream);
+}
+.lead {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+.h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 1.45;
+  color: var(--cream);
+}
+.sub { margin-top: 4px; font-size: 13.5px; line-height: 1.65; color: var(--muted); }
+
+/* ---------- 카드 (옻칠 칸막이) ---------- */
+.card {
+  position: relative;
+  min-width: 0;
+  padding: 20px 18px;
+  border-radius: var(--r);
+  border: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(28, 35, 48, 0.92), rgba(22, 27, 37, 0.96));
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* ---------- 버튼 ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 10px 18px;
+  border-radius: 14px;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  text-align: center;
+  transition: transform 0.12s ease, filter 0.15s ease, background-color 0.15s ease;
+}
+.btn:active { transform: translateY(1px) scale(0.995); filter: brightness(1.06); }
+.btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.btn[disabled] { opacity: 0.55; }
+.btn-block { display: flex; width: 100%; }
+.btn-gold {
+  background: linear-gradient(180deg, #E5C988, #D7B76D);
+  color: #12161F;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.btn-outline {
+  border: 1px solid var(--gold-dim);
+  color: var(--gold);
+  background: rgba(222, 192, 122, 0.04);
+}
+.btn-outline:active { background: rgba(222, 192, 122, 0.12); }
+.actions { display: flex; flex-direction: column; gap: 8px; }
+.helper { font-size: 13px; line-height: 1.65; color: var(--muted); text-align: center; padding: 0 4px; }
+.copy-out-wrap {
+  margin-top: 2px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  background: #10151E;
+}
+.copy-out-label { margin-bottom: 6px; font-size: 12.5px; font-weight: 600; line-height: 1.5; color: var(--celadon); }
+.copy-out-label span { margin-left: 4px; font-weight: 400; color: var(--muted); }
+.copy-out {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--cream);
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+  cursor: text;
+}
+
+/* ---------- 1. 오늘의 기운 — 일진 ---------- */
+.iljin-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 16px;
+}
+.iljin-left {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding-right: 16px;
+  border-right: 1px solid var(--line);
+}
+.iljin-hanja {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 1.12;
+  letter-spacing: 0.05em;
+  color: var(--gold);
+  text-shadow: 0 0 20px rgba(222, 192, 122, 0.22);
+  white-space: nowrap;
+}
+.iljin-day { font-size: 13px; letter-spacing: 0.14em; color: var(--celadon); }
+.iljin-right { flex: 1 1 auto; min-width: 0; }
+.iljin-date { font-size: 13px; color: var(--muted); letter-spacing: 0.02em; }
+.iljin-rel {
+  margin-top: 2px;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 17.5px;
+  line-height: 1.4;
+  color: var(--cream);
+}
+.iljin-note { margin-top: 6px; font-size: 14px; line-height: 1.68; color: var(--soft); }
+.iljin-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--celadon);
+  white-space: nowrap;
+}
+
+/* ---------- 1. 오늘의 점사 (뒤집는 금박 카드) ---------- */
+.dash-grid { display: flex; flex-direction: column; gap: 14px; }
+.oracle-section { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.sec-head { padding: 2px 2px 0; }
+
+.oracle-card {
+  display: block;
+  width: 100%;
+  height: 256px;
+  padding: 0;
+  border-radius: 20px;
+  perspective: 1400px;
+  -webkit-tap-highlight-color: transparent;
+  text-align: center;
+}
+.oracle-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.oracle-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform 0.68s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+.oracle-card.is-flipped .oracle-inner { transform: rotateY(180deg); }
+.oracle-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 22px 20px;
+  border-radius: 20px;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  overflow: hidden;
+}
+.oracle-front {
+  background:
+    radial-gradient(85% 70% at 50% 0%, rgba(222, 192, 122, 0.13), transparent 62%),
+    linear-gradient(160deg, #1D2433, #131923);
+  border: 1px solid var(--gold-dim);
+  box-shadow: inset 0 0 0 1px rgba(222, 192, 122, 0.07), 0 14px 28px rgba(0, 0, 0, 0.36);
+}
+.oracle-front::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 14px;
+  border: 1px solid rgba(222, 192, 122, 0.16);
+  pointer-events: none;
+}
+.oracle-orn { width: 128px; height: 66px; flex: 0 0 auto; }
+.oracle-front-title {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+.oracle-front-sub { font-size: 13px; line-height: 1.6; color: var(--muted); max-width: 250px; }
+.oracle-back {
+  transform: rotateY(180deg);
+  background:
+    radial-gradient(90% 80% at 50% 100%, rgba(167, 189, 180, 0.1), transparent 62%),
+    linear-gradient(160deg, #232B3A, #151B25);
+  border: 1px solid rgba(222, 192, 122, 0.58);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.42), inset 0 0 26px rgba(222, 192, 122, 0.06);
+}
+.oracle-back::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 14px;
+  border: 1px solid rgba(222, 192, 122, 0.18);
+  pointer-events: none;
+}
+.oracle-cat {
+  font-size: 12.5px;
+  letter-spacing: 0.22em;
+  color: var(--celadon);
+}
+.oracle-cat::before, .oracle-cat::after {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 1px;
+  margin: 0 8px 4px;
+  background: var(--gold-dim);
+  vertical-align: middle;
+}
+.oracle-text {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 18.5px;
+  line-height: 1.72;
+  color: var(--cream);
+  max-width: 310px;
+}
+.oracle-sign {
+  font-family: var(--latin);
+  font-size: 11px;
+  letter-spacing: 0.26em;
+  color: var(--muted);
+}
+
+/* ---------- 1. 오늘의 기록 (도장 + 메모) ---------- */
+.record-card { display: flex; flex-direction: column; gap: 12px; }
+.stamp-row { display: flex; align-items: center; gap: 16px; margin-top: 4px; }
+.stamp-pad {
+  position: relative;
+  flex: 0 0 92px;
+  width: 92px;
+  height: 92px;
+  border-radius: 13px;
+  border: 1px dashed var(--gold-dim);
+  background:
+    radial-gradient(circle at 28% 18%, rgba(167, 189, 180, 0.07), transparent 60%),
+    #121722;
+  overflow: hidden;
+}
+.stamp-hint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 34px;
+  line-height: 1;
+  color: rgba(222, 192, 122, 0.2);
+  user-select: none;
+}
+.seal {
+  position: absolute;
+  inset: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--seal);
+  color: var(--seal-text);
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1;
+  box-shadow: inset 0 0 0 2px var(--seal), inset 0 0 0 3.5px rgba(255, 248, 239, 0.88), 0 5px 14px rgba(0, 0, 0, 0.38);
+  transform: rotate(-7deg) scale(0.5);
+  opacity: 0;
+  transition: transform 0.45s cubic-bezier(0.2, 1.6, 0.4, 1), opacity 0.28s ease;
+  user-select: none;
+}
+.stamp-pad.is-stamped .seal { transform: rotate(-7deg) scale(1); opacity: 0.97; }
+.stamp-pad.no-anim .seal { transition: none; }
+.stamp-pad.is-dropping .seal { animation: stampDrop 0.58s cubic-bezier(0.2, 1.25, 0.35, 1) both; }
+@keyframes stampDrop {
+  0%   { transform: translateY(-18px) rotate(4deg) scale(1.55); opacity: 0; }
+  55%  { transform: translateY(0) rotate(-8.5deg) scale(0.92); opacity: 1; }
+  76%  { transform: rotate(-6deg) scale(1.04); opacity: 1; }
+  100% { transform: rotate(-7deg) scale(1); opacity: 0.97; }
+}
+.stamp-meta { flex: 1 1 auto; min-width: 0; }
+.stamp-count {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--cream);
+  line-height: 1.4;
+}
+.stamp-count strong { font-family: var(--latin); font-weight: 700; font-size: 24px; color: var(--gold); margin-right: 3px; }
+.stamp-sub { margin-top: 3px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.week-row { display: flex; gap: 4px; margin-top: 2px; }
+.wd {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.wd-w { font-size: 11.5px; line-height: 1.2; color: var(--muted); white-space: nowrap; }
+.wd-dot {
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  font-family: var(--serif);
+  font-size: 12.5px;
+  line-height: 1;
+  color: var(--seal-text);
+}
+.wd.is-today .wd-w { color: var(--gold); font-weight: 600; }
+.wd.is-today .wd-dot { border-color: var(--gold-dim); box-shadow: 0 0 0 3px rgba(222, 192, 122, 0.1); }
+.wd.is-on .wd-dot { background: var(--seal); border-color: var(--seal); }
+
+.field-label { display: block; font-size: 13.5px; font-weight: 600; letter-spacing: 0.01em; color: var(--celadon); }
+.memo, .custom-input {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  background: #10151E;
+  color: var(--cream);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.6;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.memo { resize: vertical; }
+.memo:focus, .custom-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(222, 192, 122, 0.14); }
+.memo::placeholder, .custom-input::placeholder { color: #8A9390; }
+.saved {
+  min-height: 18px;
+  margin-top: 2px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--celadon);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.saved.show { opacity: 1; }
+
+/* ---------- 저장 실패 안내 (자동 저장 칸) ---------- */
+.save-alert {
+  margin-top: 8px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1px solid rgba(201, 74, 56, 0.55);
+  background: rgba(201, 74, 56, 0.12);
+  color: var(--cream);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.save-alert-msg { margin: 0; }
+.save-alert-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.save-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 6px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--gold-dim);
+  background: rgba(222, 192, 122, 0.06);
+  color: var(--gold);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.save-mini-btn:active { background: rgba(222, 192, 122, 0.16); }
+.save-mini-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* ---------- 2. 손금 셀프 보기 ---------- */
+.palm-layout { display: flex; flex-direction: column; gap: 14px; }
+.palm-card { display: flex; flex-direction: column; gap: 12px; padding: 16px 14px 14px; min-width: 0; }
+.palm-stage { display: flex; justify-content: center; }
+.palm-svg { width: 100%; max-width: 300px; height: auto; display: block; }
+.palm-shape {
+  fill: url(#palmFillG);
+  stroke: rgba(222, 192, 122, 0.55);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.palm-crease { fill: none; stroke: rgba(222, 192, 122, 0.17); stroke-width: 1.2; stroke-linecap: round; }
+.pline { cursor: pointer; outline: none; }
+.pline-hit { fill: none; stroke: transparent; stroke-width: 44; stroke-linecap: round; stroke-linejoin: round; pointer-events: stroke; }
+.pline-stroke {
+  fill: none;
+  stroke: var(--celadon);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  opacity: 0.78;
+  transition: stroke 0.25s ease, stroke-width 0.25s ease, opacity 0.25s ease, filter 0.25s ease;
+  pointer-events: none;
+}
+.pline-dot { fill: var(--celadon); stroke: #11151D; stroke-width: 1.6; opacity: 0.9; transition: fill 0.25s ease, opacity 0.25s ease; pointer-events: none; }
+.palm-svg.has-sel .pline:not(.is-lit) .pline-stroke { opacity: 0.42; }
+.palm-svg.has-sel .pline:not(.is-lit) .pline-dot { opacity: 0.55; }
+.pline.is-lit .pline-stroke {
+  stroke: var(--gold);
+  stroke-width: 4.2;
+  opacity: 1;
+  filter: drop-shadow(0 0 5px rgba(222, 192, 122, 0.9));
+}
+.pline.is-lit .pline-dot { fill: var(--gold); opacity: 1; }
+.pline:focus-visible .pline-stroke { stroke: var(--gold); opacity: 1; filter: drop-shadow(0 0 5px rgba(222, 192, 122, 0.9)); }
+
+.line-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.line-tab {
+  min-height: 46px;
+  padding: 6px 2px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.015);
+  color: var(--soft);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  text-align: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.line-tab:active { background: rgba(222, 192, 122, 0.1); }
+.line-tab[aria-pressed="true"] {
+  border-color: rgba(222, 192, 122, 0.72);
+  background: rgba(222, 192, 122, 0.13);
+  color: var(--gold);
+  box-shadow: inset 0 0 12px rgba(222, 192, 122, 0.08);
+}
+.line-tab:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.reading-col { min-width: 0; }
+.reading-card { display: flex; flex-direction: column; gap: 10px; }
+.reading-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.reading-head h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.35;
+  color: var(--cream);
+}
+.reading-hanja { font-family: var(--serif); font-size: 13px; letter-spacing: 0.2em; color: var(--celadon); }
+.reading-desc { font-size: 14.5px; line-height: 1.8; color: var(--soft); }
+.opt-list { display: flex; flex-direction: column; gap: 8px; margin-top: 2px; }
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.015);
+  color: var(--cream);
+  font-size: 14.5px;
+  line-height: 1.45;
+  text-align: left;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.opt:active { background: rgba(222, 192, 122, 0.09); }
+.opt:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.opt .mark {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  border: 1.5px solid var(--gold-dim);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.opt .mark svg { width: 14px; height: 14px; opacity: 0; color: #12161F; }
+.opt .opt-label { flex: 1 1 auto; min-width: 0; }
+.opt[aria-pressed="true"] { border-color: rgba(222, 192, 122, 0.62); background: rgba(222, 192, 122, 0.1); }
+.opt[aria-pressed="true"] .mark { background: var(--gold); border-color: var(--gold); }
+.opt[aria-pressed="true"] .mark svg { opacity: 1; }
+
+/* ---------- 3. 2027 질문지 ---------- */
+.q-year {
+  font-family: var(--latin);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.34em;
+  color: var(--gold);
+  margin-bottom: 2px;
+}
+.q-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 2px; }
+.q-count { font-size: 13.5px; color: var(--muted); }
+.mini-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-dim);
+  color: var(--gold);
+  font-size: 13.5px;
+  font-weight: 600;
+  background: transparent;
+}
+.mini-btn:active { background: rgba(222, 192, 122, 0.1); }
+.mini-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.q-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; } /* ol 기본 왼쪽 여백(40px) 제거 — 좁은 화면에서 목록이 오른쪽으로 밀려 보이지 않게 */
+.q-card {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 15px 15px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(28, 35, 48, 0.86), rgba(22, 27, 37, 0.92));
+  color: var(--cream);
+  text-align: left;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+}
+.q-card:active { transform: translateY(1px); }
+.q-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.q-top { display: flex; align-items: center; gap: 10px; }
+.q-num { font-family: var(--latin); font-weight: 600; font-size: 14px; letter-spacing: 0.08em; color: var(--gold); flex: 0 0 auto; }
+.q-title { font-family: var(--serif); font-weight: 600; font-size: 17.5px; line-height: 1.4; flex: 1 1 auto; min-width: 0; color: var(--cream); }
+.q-check {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold-dim);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.q-check svg { width: 15px; height: 15px; opacity: 0; color: #12161F; }
+.q-body { display: block; margin-top: 7px; font-size: 14.5px; line-height: 1.72; color: var(--soft); }
+.q-card[aria-pressed="true"] {
+  border-color: rgba(222, 192, 122, 0.66);
+  background: linear-gradient(160deg, rgba(36, 44, 60, 0.96), rgba(25, 31, 42, 0.96));
+  box-shadow: inset 0 0 0 1px rgba(222, 192, 122, 0.12), 0 6px 16px rgba(0, 0, 0, 0.22);
+}
+.q-card[aria-pressed="true"] .q-check { background: var(--gold); border-color: var(--gold); }
+.q-card[aria-pressed="true"] .q-check svg { opacity: 1; }
+.custom-q { display: flex; flex-direction: column; gap: 8px; }
+.q-hint { padding: 0 4px; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+
+/* ---------- 4. 명리 노트 · 상담 안내 ---------- */
+.note-card { display: flex; flex-direction: column; gap: 10px; }
+.compare { display: grid; gap: 0; margin-top: 2px; }
+.compare-col { padding: 14px 0 4px; }
+.compare-col + .compare-col { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 16px; }
+.book-hanja { font-family: var(--serif); font-size: 13px; letter-spacing: 0.26em; color: var(--celadon); }
+.book-title { margin-top: 3px; font-family: var(--serif); font-weight: 600; font-size: 20px; line-height: 1.4; color: var(--cream); }
+.book-line { margin-top: 5px; font-family: var(--serif); font-weight: 600; font-size: 16.5px; line-height: 1.5; color: var(--gold); }
+.book-desc { margin-top: 7px; font-size: 14px; line-height: 1.78; color: var(--soft); }
+.note-foot {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+  line-height: 1.68;
+  color: var(--muted);
+}
+.blog-card { display: flex; flex-direction: column; }
+.post-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 66px;
+  margin-top: 12px;
+  padding: 12px 2px 10px;
+  border-top: 1px solid var(--line);
+  text-decoration: none;
+  color: inherit;
+  border-radius: 4px;
+}
+.post-link:active { background: rgba(222, 192, 122, 0.07); }
+.post-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.post-num {
+  flex: 0 0 auto;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-dim);
+  font-family: var(--serif);
+  font-size: 12.5px;
+  color: var(--gold);
+  white-space: nowrap;
+}
+.post-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.post-body strong { font-family: var(--serif); font-weight: 600; font-size: 15.5px; line-height: 1.45; color: var(--cream); }
+.post-body span { font-size: 13px; line-height: 1.55; color: var(--muted); }
+.post-arrow { flex: 0 0 auto; font-size: 17px; line-height: 1; color: var(--gold); }
+.consult-card { display: flex; flex-direction: column; gap: 10px; }
+.consult-card .btn { margin-top: 4px; }
+
+/* 상담 메뉴 (3단 + 차액 결제) */
+.menu-card { display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 74px; }
+.menu-points { display: flex; flex-wrap: wrap; gap: 6px; }
+.point-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(167, 189, 180, 0.07);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--celadon);
+  white-space: nowrap;
+}
+.menu-list { display: flex; flex-direction: column; gap: 10px; margin-top: 2px; }
+.tier {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 15px 15px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(16, 21, 30, 0.55);
+}
+.tier.is-featured {
+  border-color: rgba(222, 192, 122, 0.66);
+  background: linear-gradient(160deg, rgba(40, 48, 64, 0.9), rgba(24, 30, 41, 0.94));
+  box-shadow: inset 0 0 0 1px rgba(222, 192, 122, 0.1), 0 6px 16px rgba(0, 0, 0, 0.22);
+}
+.tier-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tier-name { font-family: var(--serif); font-weight: 600; font-size: 18.5px; line-height: 1.35; color: var(--cream); }
+.tier-badge {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--seal);
+  color: var(--seal-text);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+}
+.tier-price {
+  margin-left: auto;
+  font-family: var(--latin);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  color: var(--gold);
+  white-space: nowrap;
+}
+.tier-feats { font-size: 13.5px; line-height: 1.6; color: var(--soft); }
+.menu-note { font-size: 12.5px; line-height: 1.65; color: var(--muted); }
+.upgrade-example { color: var(--soft); }
+.kakao-hint { text-align: center; margin-top: 8px; }
+.kakao-url {
+  margin-top: 2px;
+  text-align: center;
+  -webkit-user-select: all;
+  user-select: all;
+  -webkit-touch-callout: default;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+}
+.upgrade-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 13px 14px 12px;
+  border-radius: 14px;
+  border: 1px dashed rgba(222, 192, 122, 0.42);
+  background: rgba(222, 192, 122, 0.05);
+}
+.upgrade-title {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: var(--gold);
+}
+.upgrade-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; min-width: 0; } /* ul 기본 왼쪽 여백 제거 */
+.upgrade-list li span { flex: 1 1 auto; min-width: 0; }
+.upgrade-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--soft);
+}
+.upgrade-list strong {
+  flex: 0 0 auto;
+  font-family: var(--latin);
+  font-weight: 600;
+  font-size: 13.5px;
+  letter-spacing: 0.02em;
+  color: var(--gold);
+  white-space: nowrap;
+}
+.menu-links { display: flex; flex-direction: column; gap: 8px; margin-top: 2px; }
+.link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--celadon);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.link-btn:active { background: rgba(222, 192, 122, 0.09); }
+.link-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.btn-block.link-btn { display: flex; width: 100%; }
+.menu-links .link-btn { flex: 1 1 auto; }
+
+/* 상담 전 꼭 읽어 주세요 (필수 사전 고지) */
+.notice-card { display: flex; flex-direction: column; gap: 10px; }
+.notice-list { list-style: none; margin: 2px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; } /* ul 기본 왼쪽 여백 제거 */
+.notice-list li { position: relative; min-width: 0; padding-left: 15px; font-size: 13px; line-height: 1.72; color: var(--muted); }
+.notice-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold-dim);
+}
+.notice-list strong { display: block; font-weight: 600; font-size: 13.5px; color: var(--soft); }
+.notice {
+  margin-top: 4px;
+  padding: 14px 4px 0;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.site-foot { padding: 10px 4px 6px; text-align: center; font-size: 12px; line-height: 1.7; color: var(--muted); }
+.site-foot .foot-latin { font-family: var(--latin); letter-spacing: 0.2em; color: var(--celadon); }
+
+/* ---------- 하단 탭 ---------- */
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  background: rgba(14, 18, 24, 0.94);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.tabbar-inner {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 960px;
+  margin: 0 auto;
+}
+.tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 60px;
+  padding: 8px 2px 7px;
+  color: #9BA3A0;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.tab svg { width: 22px; height: 22px; flex: 0 0 auto; }
+.tab[aria-selected="true"] { color: var(--gold); font-weight: 600; }
+.tab[aria-selected="true"]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 26px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gold);
+  box-shadow: 0 0 8px rgba(222, 192, 122, 0.7);
+}
+.tab:active { opacity: 0.72; }
+.tab:focus-visible { outline: 2px solid var(--gold); outline-offset: -3px; }
+
+/* ---------- 토스트 ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(80px + env(safe-area-inset-bottom));
+  z-index: 60;
+  max-width: calc(100% - 36px);
+  padding: 11px 18px;
+  border-radius: 16px;
+  background: #EFE6D4;
+  color: #171B23;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: center;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translate(-50%, 10px);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- 좁은 화면 보정 ---------- */
+@media (max-width: 350px) {
+  .iljin-hanja { font-size: 38px; }
+  .brand-sub { font-size: 13px; }
+  .line-tabs { grid-template-columns: repeat(2, 1fr); }
+  .tab { font-size: 11px; }
+}
+
+/* ---------- 넓은 화면 (태블릿·접힌 폰·PC의 보기 전용 링크) ---------- */
+@media (min-width: 760px) {
+  body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .wrap { padding: 8px 28px 32px; }
+  .panel { padding-top: 26px; gap: 18px; }
+  .dash-grid { display: grid; grid-template-columns: 1fr 1.04fr; gap: 20px; align-items: start; }
+  .palm-layout { display: grid; grid-template-columns: minmax(300px, 370px) 1fr; gap: 20px; align-items: start; }
+  .compare { grid-template-columns: 1fr 1fr; gap: 26px; }
+  .compare-col + .compare-col { border-top: 0; border-left: 1px solid var(--line); margin-top: 0; padding: 14px 0 4px 26px; }
+  .oracle-card { height: 270px; }
+  .tab { font-size: 12.5px; min-height: 62px; }
+  .lead { font-size: 15.5px; }
+  .menu-links { flex-direction: row; flex-wrap: wrap; }
+  .menu-links .link-btn { flex: 1 1 160px; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-latin">COSYNOTE</span>
+      <span class="brand-sub">사주·명리 살롱</span>
+    </div>
+    <span class="brand-seal" aria-hidden="true">命</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= 1. 오늘의 기운 ================= -->
+  <section class="panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
+    <header class="panel-head">
+      <h1>오늘의 기운</h1>
+      <p class="lead">날짜를 헤아려 오늘의 일진을 보여 드려요. 금박 점사 카드를 손끝으로 눌러 한 장 펼쳐 보세요.</p>
+    </header>
+
+    <article class="card iljin-card" aria-label="오늘의 일진">
+      <div class="iljin-left">
+        <span class="iljin-hanja" id="iljinHanja">—</span>
+        <span class="iljin-day" id="iljinDay">&nbsp;</span>
+      </div>
+      <div class="iljin-right">
+        <p class="iljin-date" id="todayDate">&nbsp;</p>
+        <p class="iljin-rel" id="iljinRel">&nbsp;</p>
+        <p class="iljin-note" id="iljinNote">&nbsp;</p>
+        <p class="iljin-tags">
+          <span class="tag" id="iljinStem">&nbsp;</span>
+          <span class="tag" id="iljinBranch">&nbsp;</span>
+        </p>
+      </div>
+    </article>
+
+    <div class="dash-grid">
+      <article class="oracle-section" aria-labelledby="oracleHeading">
+        <div class="sec-head">
+          <h2 class="h2" id="oracleHeading">오늘의 점사</h2>
+          <p class="sub">뻔한 운세 대신, 일·돈·관계·쉬어감의 균형을 건드리는 담백한 한 줄을 담았어요.</p>
+        </div>
+
+        <button class="oracle-card" id="oracleCard" type="button" aria-label="오늘의 점사 카드 뒤집기" aria-expanded="false">
+          <span class="oracle-inner">
+            <span class="oracle-face oracle-front" aria-hidden="true">
+              <svg class="oracle-orn" viewBox="0 0 140 72" aria-hidden="true">
+                <g fill="none" stroke="#DEC07A" stroke-width="1.1" stroke-linecap="round">
+                  <circle cx="70" cy="38" r="25" opacity=".32"/>
+                  <circle cx="70" cy="38" r="17" opacity=".58"/>
+                  <path d="M70 15 C79 25 79 32 70 38 C61 32 61 25 70 15 Z" fill="#A7BDB4" fill-opacity=".24" stroke-opacity=".9"/>
+                  <path d="M70 61 C79 51 79 44 70 38 C61 44 61 51 70 61 Z" fill="#A7BDB4" fill-opacity=".15" stroke-opacity=".72"/>
+                  <path d="M47 38 C57 29 64 29 70 38 C64 47 57 47 47 38 Z" fill="#DEC07A" fill-opacity=".13" stroke-opacity=".72"/>
+                  <path d="M93 38 C83 29 76 29 70 38 C76 47 83 47 93 38 Z" fill="#DEC07A" fill-opacity=".13" stroke-opacity=".72"/>
+                  <circle cx="70" cy="38" r="3.2" fill="#C94A38" stroke="none"/>
+                </g>
+              </svg>
+              <span class="oracle-front-title">오늘의 점사</span>
+              <span class="oracle-front-sub">금박 카드를 손끝으로 눌러 오늘의 한 줄을 펼쳐 보세요</span>
+            </span>
+            <span class="oracle-face oracle-back">
+              <span class="oracle-cat" id="oracleCat">오늘의 점사</span>
+              <span class="oracle-text" id="oracleText">카드를 눌러 한 장 펼쳐 보세요.</span>
+              <span class="oracle-sign">COSYNOTE · 點詞</span>
+            </span>
+          </span>
+        </button>
+
+        <button class="btn btn-outline btn-block" id="drawAgain" type="button">다시 한 장 뽑기</button>
+      </article>
+
+      <article class="card record-card" aria-labelledby="recordHeading">
+        <div class="sec-head">
+          <h2 class="h2" id="recordHeading">오늘의 기록</h2>
+          <p class="sub">주홍 도장을 찍고, 오늘의 한 줄을 남겨 보세요. 살롱 안에 조용히 쌓입니다.</p>
+        </div>
+
+        <div class="stamp-row">
+          <div class="stamp-pad" id="stampPad" aria-hidden="true">
+            <span class="stamp-hint">記</span>
+            <div class="seal" id="seal"><span>記</span></div>
+          </div>
+          <div class="stamp-meta">
+            <p class="stamp-count"><strong id="stampCount">0</strong>일 함께했어요</p>
+            <p class="stamp-sub">하루에 한 번, 도장으로 오늘을 표시해요.</p>
+          </div>
+        </div>
+
+        <div class="week-row" id="weekRow" aria-label="최근 7일 출석 도장"></div>
+
+        <button class="btn btn-gold btn-block" id="stampBtn" type="button">오늘의 기록 남기기</button>
+
+        <div>
+          <label class="field-label" for="memo">오늘의 한 줄 메모</label>
+          <textarea class="memo" id="memo" rows="2" maxlength="200" placeholder="짧게라도 괜찮아요. 오늘의 공기를 한 줄로." style="margin-top:6px"></textarea>
+          <p class="saved" id="memoSaved" aria-live="polite"></p>
+          <div class="save-alert" id="memoSaveAlert" role="alert" hidden>
+            <p class="save-alert-msg" id="memoSaveAlertMsg">저장하지 못했어요. 입력한 내용은 이 화면에 그대로 있어요. 저장 공간이 가득 찼거나 시크릿 모드일 수 있으니, 복사해 두거나 잠시 뒤 다시 저장을 눌러 주세요.</p>
+            <div class="save-alert-actions">
+              <button class="save-mini-btn" id="memoRetry" type="button">다시 저장</button>
+              <button class="save-mini-btn" id="memoCopy" type="button">메모 복사</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= 2. 손금 셀프 보기 ================= -->
+  <section class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+    <header class="panel-head">
+      <h1>손금 셀프 보기</h1>
+      <p class="lead">손바닥을 펴고 네 개의 선을 하나씩 눌러 보세요. 금빛으로 빛나는 선의 이야기를 읽고, 내 손금과 닮은 특징을 골라 둘 수 있어요.</p>
+    </header>
+
+    <div class="palm-layout">
+      <article class="card palm-card" aria-label="손금 보기">
+        <div class="palm-stage">
+          <svg class="palm-svg" id="palmSvg" viewBox="0 0 300 430" role="img" aria-label="손금 선이 그려진 손바닥 그림. 생명선, 두뇌선, 감정선, 재물선을 직접 누를 수 있습니다.">
+            <defs>
+              <linearGradient id="palmFillG" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#252E3F"/>
+                <stop offset="0.55" stop-color="#1B2231"/>
+                <stop offset="1" stop-color="#141A25"/>
+              </linearGradient>
+            </defs>
+
+            <!-- 손바닥 실루엣 -->
+            <path class="palm-shape" d="M 116 420
+              C 114 404, 112 390, 110 378
+              C 92 362, 78 336, 76 308
+              C 75 298, 66 288, 56 276
+              C 46 262, 34 238, 26 216
+              C 21 202, 24 188, 38 184
+              C 52 181, 62 190, 68 204
+              C 74 218, 84 232, 96 242
+              C 97 228, 97 214, 97 202
+              L 94 176
+              L 92 100
+              C 92 80, 101 70, 111 70
+              C 121 70, 130 80, 130 100
+              L 132 172
+              C 133 181, 137 181, 138 172
+              L 140 82
+              C 140 62, 150 52, 160 52
+              C 170 52, 180 62, 180 82
+              L 182 170
+              C 183 179, 187 179, 188 170
+              L 190 96
+              C 190 77, 199 68, 208 68
+              C 217 68, 226 77, 226 96
+              L 230 176
+              C 231 185, 235 185, 237 176
+              L 240 132
+              C 240 114, 248 106, 256 106
+              C 264 106, 271 114, 271 132
+              L 270 206
+              C 276 244, 270 300, 250 340
+              C 236 366, 220 388, 206 404
+              C 204 410, 204 416, 204 420
+              Z"/>
+
+            <!-- 손가락 마디 결 (장식) -->
+            <g class="palm-creases" aria-hidden="true">
+              <path class="palm-crease" d="M 97 128 Q 111 121 127 128"/>
+              <path class="palm-crease" d="M 96 158 Q 112 152 129 158"/>
+              <path class="palm-crease" d="M 144 112 Q 160 105 176 112"/>
+              <path class="palm-crease" d="M 144 150 Q 161 144 178 150"/>
+              <path class="palm-crease" d="M 194 126 Q 208 119 223 126"/>
+              <path class="palm-crease" d="M 195 158 Q 210 152 225 158"/>
+              <path class="palm-crease" d="M 244 154 Q 256 148 267 154"/>
+              <path class="palm-crease" d="M 82 334 Q 104 344 128 342"/>
+              <path class="palm-crease" d="M 118 378 Q 126 388 138 392"/>
+            </g>
+
+            <!-- 네 개의 손금 선 -->
+            <g class="palm-lines">
+              <g class="pline" data-line="life" tabindex="0" role="button" aria-pressed="false" aria-label="생명선 선택">
+                <path class="pline-hit" d="M 106 250 C 92 282, 92 324, 114 354 C 124 368, 134 380, 140 390"/>
+                <path class="pline-stroke" d="M 106 250 C 92 282, 92 324, 114 354 C 124 368, 134 380, 140 390"/>
+                <circle class="pline-dot" cx="96" cy="276" r="5"/>
+              </g>
+
+              <g class="pline" data-line="head" tabindex="0" role="button" aria-pressed="false" aria-label="두뇌선 선택">
+                <path class="pline-hit" d="M 126 250 C 156 262, 196 268, 236 296"/>
+                <path class="pline-stroke" d="M 126 250 C 156 262, 196 268, 236 296"/>
+                <circle class="pline-dot" cx="138" cy="255" r="5"/>
+              </g>
+
+              <g class="pline" data-line="heart" tabindex="0" role="button" aria-pressed="false" aria-label="감정선 선택">
+                <path class="pline-hit" d="M 256 226 C 224 212, 180 204, 142 216 C 134 218, 128 222, 122 228"/>
+                <path class="pline-stroke" d="M 256 226 C 224 212, 180 204, 142 216 C 134 218, 128 222, 122 228"/>
+                <circle class="pline-dot" cx="256" cy="226" r="5"/>
+              </g>
+
+              <g class="pline" data-line="wealth" tabindex="0" role="button" aria-pressed="false" aria-label="재물선 선택">
+                <path class="pline-hit" d="M 156 392 C 162 340, 168 292, 172 246 C 174 226, 174 212, 172 202"/>
+                <path class="pline-stroke" d="M 156 392 C 162 340, 168 292, 172 246 C 174 226, 174 212, 172 202"/>
+                <circle class="pline-dot" cx="156" cy="392" r="5"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="line-tabs" role="group" aria-label="손금 선 선택">
+          <button class="line-tab" type="button" data-line="life" aria-pressed="true">생명선</button>
+          <button class="line-tab" type="button" data-line="head" aria-pressed="false">두뇌선</button>
+          <button class="line-tab" type="button" data-line="heart" aria-pressed="false">감정선</button>
+          <button class="line-tab" type="button" data-line="wealth" aria-pressed="false">재물선</button>
+        </div>
+      </article>
+
+      <div class="reading-col">
+        <article class="card reading-card" aria-live="polite">
+          <div class="reading-head">
+            <h2 id="lineTitle">생명선</h2>
+            <span class="reading-hanja" id="lineHanja">生命線</span>
+          </div>
+          <p class="reading-desc" id="lineDesc"></p>
+          <p class="field-label" id="palmOptLabel">내 손금과 가까운 특징을 골라 보세요</p>
+          <div class="opt-list" id="palmOpts" role="group" aria-labelledby="palmOptLabel"></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-outline btn-block" id="copyPalm" type="button">내 손금 특징 복사</button>
+      <p class="helper">고른 특징이 오픈채팅이나 상담에 바로 붙여 넣기 좋은 문장으로 정리돼요. 복사한 내용은 상담 메뉴에 그대로 붙여 넣어 보내면 돼요.</p>
+      <div class="copy-out-wrap" id="palmOutWrap" hidden>
+        <p class="copy-out-label">손금 특징 원문 <span>길게 눌러 직접 복사해도 돼요</span></p>
+        <pre class="copy-out" id="palmOut" tabindex="0"></pre>
+      </div>
+      <button class="link-btn btn-block" type="button" data-goto-menu>상담 메뉴 보기 · 이 손금으로 상담 이어 가기 →</button>
+    </div>
+  </section>
+
+  <!-- ================= 3. 2027 질문지 ================= -->
+  <section class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+    <header class="panel-head">
+      <p class="q-year">2027</p>
+      <h1>2027 질문지</h1>
+      <p class="lead">어려운 명리 용어 없이, 2027년을 앞두고 스스로에게 물어 볼 담백한 다섯 가지 질문이에요. 상담 전에 골라 두거나, 내 질문을 한 줄 덧붙여 보세요.</p>
+    </header>
+
+    <div class="q-toolbar">
+      <span class="q-count" id="qCount" aria-live="polite">5문항 중 0개 선택</span>
+      <button class="mini-btn" id="qAll" type="button">전체 선택</button>
+    </div>
+
+    <ol class="q-list" id="qList">
+      <li>
+        <button class="q-card" type="button" data-q="1" aria-pressed="false">
+          <span class="q-top">
+            <span class="q-num">01</span>
+            <span class="q-title">일의 방향</span>
+            <span class="q-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.6l3 3 6.6-7"/></svg></span>
+          </span>
+          <span class="q-body">2027년, 내 시간을 쓰고 싶은 일은 무엇인가요? 지금 하는 일 중 계속 키우고 싶은 것과 내려놓고 싶은 것을 함께 떠올려 보세요.</span>
+        </button>
+      </li>
+      <li>
+        <button class="q-card" type="button" data-q="2" aria-pressed="false">
+          <span class="q-top">
+            <span class="q-num">02</span>
+            <span class="q-title">돈의 흐름</span>
+            <span class="q-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.6l3 3 6.6-7"/></svg></span>
+          </span>
+          <span class="q-body">올 한 해 돈은 어디로 들어오고 어디로 새어 나갔나요? 2027년에 지키고 싶은 씀씀이와 새로 만들고 싶은 수입은 무엇인가요?</span>
+        </button>
+      </li>
+      <li>
+        <button class="q-card" type="button" data-q="3" aria-pressed="false">
+          <span class="q-top">
+            <span class="q-num">03</span>
+            <span class="q-title">인간관계와 경계</span>
+            <span class="q-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.6l3 3 6.6-7"/></svg></span>
+          </span>
+          <span class="q-body">함께 있으면 기운이 나는 사람은 누구이고, 거리를 두고 싶은 관계는 무엇인가요? 2027년에 지키고 싶은 나의 경계는 무엇인가요?</span>
+        </button>
+      </li>
+      <li>
+        <button class="q-card" type="button" data-q="4" aria-pressed="false">
+          <span class="q-top">
+            <span class="q-num">04</span>
+            <span class="q-title">건강과 리듬</span>
+            <span class="q-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.6l3 3 6.6-7"/></svg></span>
+          </span>
+          <span class="q-body">요즘 나는 잘 먹고, 잘 자고, 잘 쉬고 있나요? 2027년에 회복하고 싶은 몸의 리듬 하나를 골라 보세요.</span>
+        </button>
+      </li>
+      <li>
+        <button class="q-card" type="button" data-q="5" aria-pressed="false">
+          <span class="q-top">
+            <span class="q-num">05</span>
+            <span class="q-title">올해 꼭 해볼 도전</span>
+            <span class="q-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.6l3 3 6.6-7"/></svg></span>
+          </span>
+          <span class="q-body">2027년 안에 꼭 한 번 해보고 싶은 일은 무엇인가요? 작게 시작한다면 이번 주에 할 수 있는 첫걸음은 무엇일까요?</span>
+        </button>
+      </li>
+    </ol>
+
+    <article class="card custom-q">
+      <label class="field-label" for="qCustom">내 질문 직접 한 줄 덧붙이기</label>
+      <input class="custom-input" id="qCustom" type="text" maxlength="120" autocomplete="off" placeholder="예: 2027년에 이사해도 괜찮을까요?">
+      <p class="saved" id="qCustomSaved" aria-live="polite"></p>
+      <div class="save-alert" id="qCustomSaveAlert" role="alert" hidden>
+        <p class="save-alert-msg" id="qCustomSaveAlertMsg">저장하지 못했어요. 입력한 질문은 이 화면에 그대로 있어요. 저장 공간이 가득 찼거나 시크릿 모드일 수 있으니, 복사해 두거나 잠시 뒤 다시 저장을 눌러 주세요.</p>
+        <div class="save-alert-actions">
+          <button class="save-mini-btn" id="qCustomRetry" type="button">다시 저장</button>
+          <button class="save-mini-btn" id="qCustomCopy" type="button">질문 복사</button>
+        </div>
+      </div>
+    </article>
+
+    <div class="actions">
+      <button class="btn btn-gold btn-block" id="copyQ" type="button">질문지 한 번에 복사하기</button>
+      <p class="helper">체크한 질문과 내 질문을 오픈채팅·상담에 바로 붙여 넣을 수 있게 정리해 드려요. 체크하지 않으면 다섯 문항 모두 담겨요.</p>
+      <div class="copy-out-wrap" id="qOutWrap" hidden>
+        <p class="copy-out-label">질문지 원문 <span>길게 눌러 직접 복사해도 돼요</span></p>
+        <pre class="copy-out" id="qOut" tabindex="0"></pre>
+      </div>
+      <button class="link-btn btn-block" type="button" data-goto-menu>상담 메뉴 보기 · 이 질문지로 상담 이어 가기 →</button>
+    </div>
+  </section>
+
+  <!-- ================= 4. 명리 노트 · 상담 안내 ================= -->
+  <section class="panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4" hidden>
+    <header class="panel-head">
+      <h1>명리 노트 · 상담 안내</h1>
+      <p class="lead">두 권의 오래된 책을 한 줄씩 놓고, COSYNOTE가 읽은 결을 적어 두었어요.</p>
+    </header>
+
+    <article class="card note-card">
+      <h2 class="h2">두 책, 한 줄 비교</h2>
+      <div class="compare">
+        <div class="compare-col">
+          <p class="book-hanja">淵海子平</p>
+          <h3 class="book-title">《연해자평》</h3>
+          <p class="book-line">“부딪쳐야 열리는 창고”</p>
+          <p class="book-desc">송·명 시대에 사주 보는 기본 규칙과 실전 풀이를 한데 묶은 원조 교과서. 닫힌 창고는 바깥에서 부딪쳐(충) 열린다고 보는, 투박하고 직관적인 시선이 담겨 있습니다.</p>
+        </div>
+        <div class="compare-col">
+          <p class="book-hanja">子平眞詮</p>
+          <h3 class="book-title">《자평진전》</h3>
+          <p class="book-line">“균형과 질서”</p>
+          <p class="book-desc">청나라 때 나온 심화 해설서. 무조건 부딪쳐야 하는 게 아니라, 계절의 온도와 세력의 균형을 살펴 제때 드러나면(투출) 충격 없이도 얻는다고 읽습니다.</p>
+        </div>
+      </div>
+      <p class="note-foot">두 책은 서로 틀린 말을 하는 게 아니라, 잠긴 문을 보는 각도가 조금 다릅니다.</p>
+    </article>
+
+    <article class="card blog-card">
+      <h2 class="h2">COSYNOTE 명리학 연재</h2>
+      <p class="sub">사주를 믿지 않던 쪽에서 시작해, 두 고전을 직접 대조해 가며 쓴 기록입니다.</p>
+
+      <a class="post-link" href="https://m.blog.naver.com/cosynote/224505617240">
+        <span class="post-num">1편</span>
+        <span class="post-body">
+          <strong>에이, 설마! 결국 큰 돈 만진다고?</strong>
+          <span>어느 말에 꽂혀 명리학을 파고들게 됐는지부터.</span>
+        </span>
+        <span class="post-arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <a class="post-link" href="https://m.blog.naver.com/cosynote/224505640515">
+        <span class="post-num">2편</span>
+        <span class="post-body">
+          <strong>연해자평 — 내 돈 창고는 언제 열리는가</strong>
+          <span>충으로 열리는 창고와 투출의 차이.</span>
+        </span>
+        <span class="post-arrow" aria-hidden="true">↗</span>
+      </a>
+    </article>
+
+    <article class="card menu-card" id="menuCard" aria-labelledby="menuHeading">
+      <div>
+        <h2 class="h2" id="menuHeading">상담 메뉴</h2>
+        <p class="sub">질문 하나만 골라도 괜찮아요. 아래 세 가지 중 지금 궁금한 것에 맞춰 골라, 복사해 둔 손금 특징이나 2027 질문지와 함께 보내 주세요.</p>
+      </div>
+
+      <div class="menu-points">
+        <span class="point-pill">시간 몰라도 OK</span>
+        <span class="point-pill">1,000원 맛보기부터</span>
+        <span class="point-pill">차액 결제로 업그레이드</span>
+      </div>
+
+      <div class="menu-list">
+        <div class="tier" data-tier="tasting">
+          <div class="tier-head">
+            <span class="tier-name">신년운세 맛보기</span>
+            <span class="tier-price">1,000원</span>
+          </div>
+          <p class="tier-feats">첫 체험 · 핵심 1포인트 (한 줄~짧은 문단 요약)</p>
+        </div>
+
+        <div class="tier is-featured" data-tier="basic">
+          <div class="tier-head">
+            <span class="tier-name">기본 사주 분석</span>
+            <span class="tier-badge">대표 메뉴</span>
+            <span class="tier-price">9,900원</span>
+          </div>
+          <p class="tier-feats">타고난 기질 · 오행 · 핵심 고민 흐름 정리</p>
+        </div>
+
+        <div class="tier" data-tier="premium">
+          <div class="tier-head">
+            <span class="tier-name">프리미엄 신년운세</span>
+            <span class="tier-price">19,900원</span>
+          </div>
+          <p class="tier-feats">2027 정미년 상·하반기 · 월별 핵심 흐름 + 정리본 제공</p>
+        </div>
+      </div>
+
+      <div class="upgrade-box" id="upgradeBox" aria-labelledby="upgradeTitle">
+        <p class="upgrade-title" id="upgradeTitle">상위 상품은 차액 결제</p>
+        <ul class="upgrade-list">
+          <li><span>신년운세 맛보기 1,000원 → 기본 사주 분석</span><strong>+8,900원</strong></li>
+          <li><span>기본 사주 분석 9,900원 → 프리미엄 신년운세</span><strong>+10,000원</strong></li>
+          <li><span>신년운세 맛보기 1,000원 → 프리미엄 신년운세</span><strong>+18,900원</strong></li>
+        </ul>
+        <p class="menu-note upgrade-example" id="upgradeExample">예) 맛보기(1,000원)를 이용한 뒤 기본 사주 분석(9,900원)으로 올리면 차액 8,900원만 내시면 됩니다.</p>
+        <p class="menu-note">추가 질문과 개인 상담은 별도 유료로 안내드려요.</p>
+      </div>
+
+      <div class="upgrade-box" id="addonBox" aria-labelledby="addonTitle">
+        <p class="upgrade-title" id="addonTitle">추가 옵션 · 별도 유료</p>
+        <ul class="upgrade-list">
+          <li><span>추가 질문 1개</span><strong>+2,000원</strong></li>
+          <li><span>궁합 / 1인 추가</span><strong>+5,000원</strong></li>
+          <li><span>1:1 개인 채팅 상담 (20분)</span><strong>+10,000원</strong></li>
+        </ul>
+      </div>
+
+      <p class="menu-note">가격은 출시 가격이에요. 공개 계좌번호는 노출하지 않으며, 오픈채팅에서 안내드리는 1:1 카카오페이 송금 링크로만 결제해요. 모든 풀이는 참고용이며 의료·법률·투자 확정 판단을 대신하지 않아요.</p>
+
+      <a class="btn btn-gold btn-block kakao-link" data-kakao-link href="https://open.kakao.com/o/sjTOGj3i">카카오톡 오픈채팅으로 상담 신청 →</a>
+      <p class="menu-note kakao-hint">버튼이 안 열리면 아래 주소를 길게 눌러 복사해 주세요.</p>
+      <p class="menu-note kakao-url" data-kakao-url>https://open.kakao.com/o/sjTOGj3i</p>
+
+      <div class="menu-links">
+        <button class="link-btn" type="button" data-goto-tab="2">← 손금 특징 복사하러 가기</button>
+        <button class="link-btn" type="button" data-goto-tab="3">← 2027 질문지 복사하러 가기</button>
+      </div>
+    </article>
+
+    <article class="card notice-card" aria-labelledby="noticeHeading">
+      <h2 class="h2" id="noticeHeading">상담 전 꼭 읽어 주세요</h2>
+      <ul class="notice-list">
+        <li><strong>참고용 안내 · 적중 보장 금지</strong>재미와 성찰을 돕는 참고용 풀이입니다. 결과가 꼭 맞거나 특정한 일이 반드시 일어난다고 보장하지 않습니다.</li>
+        <li><strong>개인정보 최소 수집</strong>상담에 꼭 필요한 정보(성별·생년월일·출생시간·궁금한 질문)만 받습니다. 주민등록번호·여권번호·계좌번호 같은 민감정보는 받지 않습니다.</li>
+        <li><strong>결제 안내</strong>공개 계좌번호는 노출하지 않습니다. 오픈채팅에서 안내드리는 1:1 카카오페이 송금 링크로만 결제해 주세요. 상위 상품은 차액 결제이며, 추가 질문·궁합/1인 추가·1:1 개인 채팅 상담은 별도 유료입니다.</li>
+        <li><strong>환불 기준</strong>풀이 시작 전 100% 환불 · 시작 후 환불 불가</li>
+        <li><strong>의료·법률·투자 판단을 대신하지 않음</strong>건강·법률·투자 등 중요한 결정은 관련 전문가와 상의해 주세요. 상담은 의료·법률·투자 확정 판단을 대신하지 않습니다.</li>
+      </ul>
+    </article>
+
+    <article class="card consult-card" id="consultCard">
+      <h2 class="h2">상담 안내</h2>
+      <p class="sub">카카오톡 오픈채팅에서 1:1로 진행해요. 성별 · 생년월일(양력/음력) · 태어난 시간(모르면 비워 두세요) · 궁금한 질문을 남겨 주시면 돼요.</p>
+      <p class="menu-note">공개 계좌번호는 노출하지 않아요. 오픈채팅에서 안내드리는 1:1 카카오페이 송금 링크로만 결제해 주세요.</p>
+      <a class="btn btn-gold btn-block kakao-link" data-kakao-link href="https://open.kakao.com/o/sjTOGj3i">카카오톡 오픈채팅으로 상담 시작 →</a>
+      <p class="menu-note kakao-hint">버튼이 안 열리면 아래 주소를 길게 눌러 복사해 주세요.</p>
+      <p class="menu-note kakao-url" data-kakao-url>https://open.kakao.com/o/sjTOGj3i</p>
+      <p class="menu-note" id="kakaoLinkNote" hidden>오픈채팅 링크를 준비 중이에요. 곧 열려요.</p>
+    </article>
+
+    <article class="notice">
+      <p>재미와 성찰을 돕는 셀프 기록 도구이며, 의료·법률·투자 판단을 대신하지 않습니다.</p>
+    </article>
+
+    <footer class="site-foot">
+      <p><span class="foot-latin">COSYNOTE</span> · 만들고 파고드는 기록</p>
+      <p>© CECI</p>
+    </footer>
+  </section>
+
+</main>
+
+<!-- ================= 하단 탭 ================= -->
+<nav class="tabbar" aria-label="살롱 메뉴">
+  <div class="tabbar-inner" role="tablist" aria-label="살롱 메뉴">
+    <button class="tab" role="tab" id="tab-1" type="button" data-tab="1" aria-controls="panel-1" aria-selected="true" tabindex="0">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/>
+      </svg>
+      <span>오늘의 기운</span>
+    </button>
+    <button class="tab" role="tab" id="tab-2" type="button" data-tab="2" aria-controls="panel-2" aria-selected="false" tabindex="-1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7 13.2V6.6a1.5 1.5 0 0 1 3 0v4.6M10 11V5a1.5 1.5 0 0 1 3 0v6M13 11V5.6a1.5 1.5 0 0 1 3 0V12M16 12V8.4a1.5 1.5 0 0 1 3 0v5.8c0 3.8-2.5 6.8-6.2 6.8h-1.4c-2 0-3.6-1-4.6-2.7l-2.6-4.5c-.8-1.3.7-2.8 2-1.9L7 13.2"/>
+      </svg>
+      <span>손금 보기</span>
+    </button>
+    <button class="tab" role="tab" id="tab-3" type="button" data-tab="3" aria-controls="panel-3" aria-selected="false" tabindex="-1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="5" y="3.2" width="14" height="17.6" rx="2.4"/>
+        <path d="M8.6 8h6.8M8.6 12h6.8M8.6 16h4.2"/>
+      </svg>
+      <span>2027 질문</span>
+    </button>
+    <button class="tab" role="tab" id="tab-4" type="button" data-tab="4" aria-controls="panel-4" aria-selected="false" tabindex="-1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3.2 5.6C5.7 4.6 8.4 4.7 12 6.2c3.6-1.5 6.3-1.6 8.8-.6v13.2c-2.5-1-5.2-.9-8.8.6-3.6-1.5-6.3-1.6-8.8-.6V5.6z"/>
+        <path d="M12 6.2V19.4"/>
+      </svg>
+      <span>명리 노트</span>
+    </button>
+  </div>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <p style="max-width:640px;margin:20px auto;padding:0 18px;color:#F2EBDD;font-size:15px;line-height:1.7;">이 살롱의 오늘의 일진·점사·손금 해석은 자바스크립트가 켜져 있을 때 보여요.</p>
+</noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ===================== 저장소 (항목별 개별 키, 로드 시 쓰지 않음) ===================== */
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    /* set·del 모두 "정말 저장됐는가"를 반환한다(true/false).
+       - 예외(QuotaExceededError·SecurityError 등)가 나면 false.
+       - 예외 없이 조용히 무시되는 시크릿 모드도 있으므로, 쓴 뒤 되읽어 확인한다. */
+    set: function (k, v) {
+      try {
+        var s = String(v);
+        localStorage.setItem(k, s);
+        if (localStorage.getItem(k) !== s) return false;
+        return true;
+      } catch (e) { return false; }
+    },
+    del: function (k) {
+      try {
+        localStorage.removeItem(k);
+        if (localStorage.getItem(k) !== null) return false;
+        return true;
+      } catch (e) { return false; }
+    },
+    keys: function () {
+      var out = [];
+      try { for (var i = 0; i < localStorage.length; i++) out.push(localStorage.key(i)); } catch (e) {}
+      return out;
+    }
+  };
+  var K = {
+    draw: function (d) { return 'cosynote.saju.draw.' + d; },
+    stamp: function (d) { return 'cosynote.saju.stamp.' + d; },
+    memo: function (d) { return 'cosynote.saju.memo.' + d; },
+    palm: function (line, opt) { return 'cosynote.saju.palm.' + line + '.' + opt; },
+    q: function (n) { return 'cosynote.saju.q2027.' + n; },
+    qCustom: 'cosynote.saju.q2027.custom'
+  };
+
+  /* ===================== 날짜 ===================== */
+  var WEEK = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+  var WEEK_SHORT = ['일', '월', '화', '수', '목', '금', '토'];
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function dateKey(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  /* 자정을 넘겨도 '오늘'이 바뀌도록, 지금 시각은 쓸 때마다 새로 읽는다. */
+  function getToday() { return new Date(); }
+  var TODAY = getToday();
+  var TODAY_KEY = dateKey(TODAY);
+
+  /* ===================== 토스트 ===================== */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg, ms) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, ms || 2400);
+  }
+
+  /* 저장이 실패했을 때만 쓰는 안내 문구. 성공 문구와 섞이지 않게 한곳에 모아 둔다. */
+  var SAVE_FAIL_MSG = '저장하지 못했어요. 저장 공간이 가득 찼거나 시크릿 모드일 수 있어요. 잠시 후 다시 시도해 주세요.';
+  function toastSaveFail() { toast(SAVE_FAIL_MSG, 4200); }
+
+  /* ===================== 복사 =====================
+     이 앱 화면(안드로이드 웹뷰·아이폰)에서는 클립보드 API가 막혀 있을 수 있다.
+     그래서 숨은 textarea로 execCommand('copy')를 한 번 시도하고,
+     결과와 상관없이 호출 쪽이 복사할 원문을 화면에 펼쳐 길게 눌러 직접 복사할 수 있게 한다. */
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      var ok = false;
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '0';
+        ta.style.left = '0';
+        ta.style.width = '1px';
+        ta.style.height = '1px';
+        ta.style.opacity = '0';
+        ta.style.fontSize = '16px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { ta.setSelectionRange(0, text.length); } catch (e) {}
+        ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (e) { ok = false; }
+      resolve(!!ok);
+    });
+  }
+
+  /* ===================== 자동 저장 칸 (메모·내 질문) =====================
+     입력할 때마다 실제 저장 결과를 확인한다.
+     - 성공: '저장했어요' 표시
+     - 실패: '저장했어요'를 절대 띄우지 않고, 실패 안내 + 다시 저장 + 복사 버튼을 띄운다.
+       입력값은 지우지 않는다. */
+  function bindAutoSave(inputEl, savedEl, alertEl, retryBtn, copyBtn, keyName, copyEmptyMsg) {
+    var savedTimer = null;
+    function showSaved() {
+      alertEl.hidden = true;
+      savedEl.textContent = '저장했어요';
+      savedEl.classList.add('show');
+      if (savedTimer) clearTimeout(savedTimer);
+      savedTimer = setTimeout(function () { savedEl.classList.remove('show'); }, 1400);
+    }
+    function showFailed() {
+      if (savedTimer) clearTimeout(savedTimer);
+      savedEl.classList.remove('show');
+      savedEl.textContent = '';
+      alertEl.hidden = false;
+    }
+    function persist() {
+      var val = inputEl.value;
+      var key = typeof keyName === 'function' ? keyName() : keyName;
+      var ok = val.trim() === '' ? store.del(key) : store.set(key, val);
+      if (ok) showSaved(); else showFailed();
+      return ok;
+    }
+    inputEl.addEventListener('input', persist);
+    retryBtn.addEventListener('click', persist);
+    copyBtn.addEventListener('click', function () {
+      if (inputEl.value.trim() === '') { toast(copyEmptyMsg || '복사할 내용이 없어요.'); return; }
+      copyText(inputEl.value).then(function (ok) {
+        if (ok) toast('복사했어요. 메모장이나 상담 채팅에 붙여 넣어 두세요.');
+        else toast('복사가 안 되면 입력한 내용을 길게 눌러 직접 복사해 주세요.', 3600);
+      });
+    });
+    return persist;
+  }
+
+  /* ===================== 하단 탭 ===================== */
+  var tabButtons = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  function selectTab(id, opts) {
+    var doScroll = !opts || opts.scroll !== false;
+    tabButtons.forEach(function (b) {
+      var on = b.getAttribute('data-tab') === id;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach(function (p) { p.hidden = p.id !== 'panel-' + id; });
+    try { sessionStorage.setItem('cosynote.saju.tab', id); } catch (e) {}
+    if (doScroll) window.scrollTo(0, 0);
+  }
+  tabButtons.forEach(function (btn, i) {
+    btn.addEventListener('click', function () { selectTab(btn.getAttribute('data-tab')); });
+    btn.addEventListener('keydown', function (ev) {
+      var next = -1;
+      if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') next = (i + 1) % tabButtons.length;
+      else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') next = (i - 1 + tabButtons.length) % tabButtons.length;
+      else if (ev.key === 'Home') next = 0;
+      else if (ev.key === 'End') next = tabButtons.length - 1;
+      if (next >= 0) {
+        ev.preventDefault();
+        tabButtons[next].focus();
+        selectTab(tabButtons[next].getAttribute('data-tab'));
+      }
+    });
+  });
+
+  /* ===================== 1. 오늘의 일진 (60갑자) ===================== */
+  var STEMS = [
+    { ko: '갑', hanja: '甲', el: '목' }, { ko: '을', hanja: '乙', el: '목' },
+    { ko: '병', hanja: '丙', el: '화' }, { ko: '정', hanja: '丁', el: '화' },
+    { ko: '무', hanja: '戊', el: '토' }, { ko: '기', hanja: '己', el: '토' },
+    { ko: '경', hanja: '庚', el: '금' }, { ko: '신', hanja: '辛', el: '금' },
+    { ko: '임', hanja: '壬', el: '수' }, { ko: '계', hanja: '癸', el: '수' }
+  ];
+  var BRANCHES = [
+    { ko: '자', hanja: '子', el: '수' }, { ko: '축', hanja: '丑', el: '토' },
+    { ko: '인', hanja: '寅', el: '목' }, { ko: '묘', hanja: '卯', el: '목' },
+    { ko: '진', hanja: '辰', el: '토' }, { ko: '사', hanja: '巳', el: '화' },
+    { ko: '오', hanja: '午', el: '화' }, { ko: '미', hanja: '未', el: '토' },
+    { ko: '신', hanja: '申', el: '금' }, { ko: '유', hanja: '酉', el: '금' },
+    { ko: '술', hanja: '戌', el: '토' }, { ko: '해', hanja: '亥', el: '수' }
+  ];
+  /* 2000-01-01은 戊午(index 54). Julian Day Number + 49 ≡ 54 (mod 60). */
+  function iljinIndex(d) {
+    var base = Date.UTC(2000, 0, 1);
+    var cur = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+    var days = Math.round((cur - base) / 86400000);
+    return (((54 + days) % 60) + 60) % 60;
+  }
+  function elRelation(stemEl, branchEl) {
+    var gen = { '목': '화', '화': '토', '토': '금', '금': '수', '수': '목' };
+    var ctrl = { '목': '토', '토': '수', '수': '화', '화': '금', '금': '목' };
+    if (stemEl === branchEl) {
+      return { label: '같은 기운이 겹치는 날', note: '한 가지에 마음을 모으기 좋은 날이에요. 하고 싶은 일 하나만 골라 조용히 밀어붙여 보세요.' };
+    }
+    if (gen[branchEl] === stemEl) {
+      return { label: '기운이 나를 받쳐 주는 날', note: '주변의 도움과 흐름이 내 편에 서는 날이에요. 혼자 다 하려 하지 말고 가볍게 기대 보세요.' };
+    }
+    if (gen[stemEl] === branchEl) {
+      return { label: '내 기운이 밖으로 흐르는 날', note: '에너지를 밖으로 나누기 좋은 날이에요. 보여 주고 베푸는 일에서 뜻밖의 답이 돌아옵니다.' };
+    }
+    if (ctrl[branchEl] === stemEl) {
+      return { label: '잔잔한 긴장이 있는 날', note: '서로 다른 기운이 팽팽히 맞서는 날이에요. 속도를 반 칸 낮추면 오히려 또렷해집니다.' };
+    }
+    if (ctrl[stemEl] === branchEl) {
+      return { label: '나아가려는 마음이 앞서는 날', note: '밀고 나가는 힘이 강한 날이에요. 고삐를 조금만 느슨히 쥐면 더 멀리 갑니다.' };
+    }
+    return { label: '고요히 흐르는 날', note: '무리하지 않고 흐름을 타기 좋은 날이에요.' };
+  }
+  function renderIljin() {
+    var idx = iljinIndex(TODAY);
+    var s = STEMS[idx % 10];
+    var b = BRANCHES[idx % 12];
+    var rel = elRelation(s.el, b.el);
+    document.getElementById('iljinHanja').textContent = s.hanja + b.hanja;
+    document.getElementById('iljinDay').textContent = s.ko + b.ko + '일';
+    document.getElementById('todayDate').textContent = TODAY.getFullYear() + '년 ' + (TODAY.getMonth() + 1) + '월 ' + TODAY.getDate() + '일 ' + WEEK[TODAY.getDay()];
+    document.getElementById('iljinStem').textContent = '천간 ' + s.hanja + ' · ' + s.el;
+    document.getElementById('iljinBranch').textContent = '지지 ' + b.hanja + ' · ' + b.el;
+    document.getElementById('iljinRel').textContent = rel.label;
+    document.getElementById('iljinNote').textContent = rel.note;
+  }
+  renderIljin();
+
+  /* ===================== 1. 오늘의 점사 (뒤집는 카드) ===================== */
+  var DECK = [
+    { cat: '일의 결', text: '오늘은 새 일을 벌이기보다, 어제 하다 만 것 하나를 끝내는 편이 마음을 가볍게 합니다.' },
+    { cat: '일의 결', text: '급한 손은 흠을 남깁니다. 오늘은 한 번 더 다듬어 보세요. 손끝의 감각이 답을 알고 있습니다.' },
+    { cat: '일의 결', text: '누가 알아주지 않아도 해 온 일이 있습니다. 오늘은 그 일의 값을 스스로에게 매겨 주세요.' },
+    { cat: '일의 결', text: '오늘의 성취는 “다 했다”가 아니라 “여기까지 해도 괜찮다”를 아는 데 있습니다.' },
+    { cat: '일의 결', text: '서두르지 않아도 됩니다. 오늘은 완성보다 “다음 사람이 이어서 하기 좋은 상태”를 목표로 해 보세요.' },
+    { cat: '돈의 결', text: '들어오는 돈보다 나가는 돈을 한 번 더 들여다보는 날입니다. 작은 구독 하나를 정리하면 마음도 가벼워집니다.' },
+    { cat: '돈의 결', text: '오늘의 지출은 “쓰고 싶다”가 아니라 “있으면 좋다”로 한 번 걸러 보세요.' },
+    { cat: '돈의 결', text: '큰 금고를 열기 전에 동전 칸부터 정리하는 날입니다. 작은 숫자 하나를 맞춰 보세요.' },
+    { cat: '돈의 결', text: '당장의 이익보다 오래 갈 믿음을 고르는 날입니다. 싸게 사는 것보다 제대로 쓰는 쪽이 이깁니다.' },
+    { cat: '관계의 결', text: '오늘은 설명을 덧붙이지 않아도 통하는 말 한마디가 있는 날입니다. 짧게, 다정하게.' },
+    { cat: '관계의 결', text: '가까운 사람의 기분은 내 책임이 아닙니다. 함께 있되 경계 한 칸은 지켜 주세요.' },
+    { cat: '관계의 결', text: '오래 미뤄 둔 답장 하나를 보내 보세요. 머릿속에선 이미 세 번쯤 보낸 말입니다.' },
+    { cat: '관계의 결', text: '듣는 쪽으로 한 걸음 물러서면, 오늘은 뜻밖의 이야기가 들어옵니다.' },
+    { cat: '관계의 결', text: '고맙다는 말은 마음속에만 두면 전달되지 않습니다. 오늘 한 사람에게 말로 해 보세요.' },
+    { cat: '쉬어감', text: '아무것도 하지 않는 한 시간은 낭비가 아닙니다. 옻칠처럼, 말리는 시간도 작업입니다.' },
+    { cat: '쉬어감', text: '어깨를 내리고 숨을 세 번 길게 쉬어 보세요. 오늘의 답은 그다음에 옵니다.' },
+    { cat: '쉬어감', text: '잠이 부족한 날은 결정을 반 칸 미뤄도 괜찮습니다. 내일의 나도 같은 편입니다.' },
+    { cat: '쉬어감', text: '창가에 서서 빛이 드는 쪽을 잠깐 바라보세요. 하루의 눈금이 조금 부드러워집니다.' },
+    { cat: '쉬어감', text: '잘 안 풀리면 도구를 바꿔 보세요. 같은 손으로 같은 것만 만지면 손이 먼저 지칩니다.' },
+    { cat: '쉬어감', text: '오늘은 비교하지 않는 하루로 정해 보세요. 남의 속도가 아니라 내 호흡으로.' }
+  ];
+  var oracleCard = document.getElementById('oracleCard');
+  var oracleCat = document.getElementById('oracleCat');
+  var oracleText = document.getElementById('oracleText');
+  var drawAgain = document.getElementById('drawAgain');
+  var oracleIndex = null;
+  var oracleBusy = false;
+
+  function pickOracle(exclude) {
+    if (DECK.length < 2) return 0;
+    var n = Math.floor(Math.random() * DECK.length);
+    var guard = 0;
+    while (n === exclude && guard < 40) { n = Math.floor(Math.random() * DECK.length); guard++; }
+    if (n === exclude) n = (n + 1) % DECK.length;
+    return n;
+  }
+  function paintOracle(i) {
+    oracleCat.textContent = DECK[i].cat;
+    oracleText.textContent = DECK[i].text;
+  }
+  function setOracleFlipped(on) {
+    oracleCard.classList.toggle('is-flipped', on);
+    oracleCard.setAttribute('aria-expanded', on ? 'true' : 'false');
+  }
+  function initOracle() {
+    oracleIndex = null;
+    oracleBusy = false;
+    drawAgain.disabled = false;
+    setOracleFlipped(false);
+    var saved = store.get(K.draw(TODAY_KEY));
+    if (saved !== null && /^\d+$/.test(saved)) {
+      var i = parseInt(saved, 10);
+      if (i >= 0 && i < DECK.length) {
+        oracleIndex = i;
+        paintOracle(i);
+        setOracleFlipped(true);
+        return;
+      }
+    }
+    oracleCat.textContent = '오늘의 점사';
+    oracleText.textContent = '카드를 눌러 한 장 펼쳐 보세요.';
+  }
+  initOracle();
+  var ORACLE_SAVE_FAIL_MSG = '점사 카드는 펼쳤지만 기기에 저장하지 못했어요. 새로 열면 다시 뽑게 돼요.';
+  oracleCard.addEventListener('click', function () {
+    if (oracleBusy) return;
+    syncToday(); /* 자정을 넘겼으면 새 날짜 기준으로 점사 카드를 다시 맞춘다 */
+    if (oracleIndex === null) {
+      oracleIndex = pickOracle(null);
+      paintOracle(oracleIndex);
+      var ok = store.set(K.draw(TODAY_KEY), String(oracleIndex));
+      setOracleFlipped(true);
+      if (!ok) toast(ORACLE_SAVE_FAIL_MSG, 4200);
+    } else {
+      setOracleFlipped(!oracleCard.classList.contains('is-flipped'));
+    }
+  });
+  drawAgain.addEventListener('click', function () {
+    if (oracleBusy) return;
+    syncToday();
+    oracleBusy = true;
+    drawAgain.disabled = true;
+    var next = pickOracle(oracleIndex);
+    function reveal() {
+      oracleIndex = next;
+      paintOracle(next);
+      var ok = store.set(K.draw(TODAY_KEY), String(next));
+      setOracleFlipped(true);
+      oracleBusy = false;
+      drawAgain.disabled = false;
+      if (!ok) toast(ORACLE_SAVE_FAIL_MSG, 4200);
+    }
+    if (oracleCard.classList.contains('is-flipped')) {
+      setOracleFlipped(false);
+      setTimeout(reveal, 420);
+    } else {
+      setTimeout(reveal, 110);
+    }
+  });
+
+  /* ===================== 1. 출석 도장 + 오늘의 한 줄 ===================== */
+  var stampPad = document.getElementById('stampPad');
+  var stampBtn = document.getElementById('stampBtn');
+  var stampCountEl = document.getElementById('stampCount');
+  var weekRow = document.getElementById('weekRow');
+  var STAMP_PREFIX = 'cosynote.saju.stamp.';
+
+  function stampCountAll() {
+    var n = 0;
+    store.keys().forEach(function (k) {
+      if (k && k.indexOf(STAMP_PREFIX) === 0 && store.get(k) === '1') n++;
+    });
+    return n;
+  }
+  function isStamped(key) { return store.get(K.stamp(key)) === '1'; }
+  function renderWeek() {
+    var html = '';
+    for (var i = 6; i >= 0; i--) {
+      var d = new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate() - i);
+      var key = dateKey(d);
+      var on = isStamped(key);
+      var isToday = i === 0;
+      html += '<div class="wd' + (on ? ' is-on' : '') + (isToday ? ' is-today' : '') + '">' +
+        '<span class="wd-w">' + (isToday ? '오늘' : WEEK_SHORT[d.getDay()]) + '</span>' +
+        '<span class="wd-dot" aria-hidden="true">' + (on ? '記' : '') + '</span>' +
+        '</div>';
+    }
+    weekRow.innerHTML = html;
+  }
+  function syncStampUI(animate) {
+    var on = isStamped(TODAY_KEY);
+    stampPad.classList.add('no-anim');
+    stampPad.classList.toggle('is-stamped', on);
+    void stampPad.offsetWidth;
+    stampPad.classList.remove('no-anim');
+    if (on && animate) {
+      stampPad.classList.remove('is-dropping');
+      void stampPad.offsetWidth;
+      stampPad.classList.add('is-dropping');
+    }
+    stampCountEl.textContent = String(stampCountAll());
+    stampBtn.textContent = on ? '오늘 도장 찍음 · 다시 찍기' : '오늘의 기록 남기기';
+    renderWeek();
+  }
+  syncStampUI(false);
+  stampBtn.addEventListener('click', function () {
+    syncToday();
+    var was = isStamped(TODAY_KEY);
+    if (!store.set(K.stamp(TODAY_KEY), '1')) { toastSaveFail(); return; }
+    syncStampUI(true);
+    toast(was ? '오늘 도장을 다시 찍었어요.' : '오늘의 기록 도장을 찍었어요.');
+  });
+
+  var memoEl = document.getElementById('memo');
+  var memoSavedEl = document.getElementById('memoSaved');
+  var memoAlertEl = document.getElementById('memoSaveAlert');
+  function loadMemoForDay() {
+    var savedMemo = store.get(K.memo(TODAY_KEY));
+    memoEl.value = savedMemo !== null ? savedMemo.slice(0, 200) : '';
+    memoSavedEl.classList.remove('show');
+    memoSavedEl.textContent = '';
+    if (memoAlertEl) memoAlertEl.hidden = true;
+  }
+  loadMemoForDay();
+  bindAutoSave(
+    memoEl, memoSavedEl,
+    memoAlertEl,
+    document.getElementById('memoRetry'),
+    document.getElementById('memoCopy'),
+    function () { syncToday({ reloadMemo: false }); return K.memo(TODAY_KEY); },
+    '복사할 메모가 없어요.'
+  );
+
+  /* ===================== 자정 넘김 대비: '오늘' 다시 읽기 =====================
+     페이지를 켜 둔 채 날짜가 바뀌면 일진·점사·도장·메모의 기준 날짜를 새 날짜로 맞춘다.
+     저장소에는 아무것도 쓰지 않는다 — 화면만 다시 읽는다.
+     화면으로 돌아올 때(visibilitychange·focus·pageshow)와 30초 확인, 저장 직전에 점검한다. */
+  function syncToday(opts) {
+    var now = getToday();
+    var key = dateKey(now);
+    if (key === TODAY_KEY) return false;
+    TODAY = now;
+    TODAY_KEY = key;
+    renderIljin();
+    initOracle();
+    syncStampUI(false);
+    if (!opts || opts.reloadMemo !== false) loadMemoForDay();
+    return true;
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'hidden') syncToday();
+  });
+  window.addEventListener('focus', function () { syncToday(); });
+  window.addEventListener('pageshow', function () { syncToday(); });
+  setInterval(function () { syncToday(); }, 30000);
+
+  /* ===================== 2. 손금 셀프 보기 ===================== */
+  var PALM = {
+    life: {
+      name: '생명선', hanja: '生命線',
+      desc: '엄지 아래에서 손목 쪽으로 굽어 내려가는 선이에요. 타고난 기운과 몸의 리듬, 버티는 힘을 은유적으로 읽는 자리입니다. 굵든 가늘든 길든 짧든, 지금의 나를 돌보는 단서로만 가볍게 보아 주세요.',
+      options: [
+        { id: 'long', label: '굵고 길게 손목까지 이어짐' },
+        { id: 'thin', label: '가늘지만 끊기지 않고 이어짐' },
+        { id: 'branch', label: '중간에 가지가 갈라짐' },
+        { id: 'short', label: '짧고 흐릿한 편' },
+        { id: 'unsure', label: '사진이라 잘 안 보임' }
+      ]
+    },
+    head: {
+      name: '두뇌선', hanja: '頭腦線',
+      desc: '생명선 가까이에서 시작해 손바닥 가운데를 가로지르는 선이에요. 생각의 방향과 결정을 내리는 방식을 은유합니다. 곧게 뻗으면 논리적으로, 완만하게 휘면 상상과 감각을 살리는 편으로 읽곤 합니다.',
+      options: [
+        { id: 'straight', label: '곧게 손바닥을 가로지름' },
+        { id: 'curve', label: '완만하게 아래로 휘어짐' },
+        { id: 'join', label: '생명선과 출발점을 같이함' },
+        { id: 'broken', label: '중간에 끊기거나 갈라짐' },
+        { id: 'unsure', label: '사진이라 잘 안 보임' }
+      ]
+    },
+    heart: {
+      name: '감정선', hanja: '感情線',
+      desc: '새끼손가락 아래에서 손가락 뿌리 쪽을 향해 가로지르는 선이에요. 마음을 표현하고 관계의 온도를 다루는 방식을 은유합니다. 손가락 가까이 올라가면 표현이 분명하고, 짧으면 담담하게 안으로 챙기는 편으로 읽곤 합니다.',
+      options: [
+        { id: 'high', label: '손가락 뿌리 가까이 올라감' },
+        { id: 'mid', label: '손바닥 가운데쯤에서 멈춤' },
+        { id: 'flat', label: '거의 곧게 뻗음' },
+        { id: 'fork', label: '끝이 두 갈래로 나뉨' },
+        { id: 'unsure', label: '사진이라 잘 안 보임' }
+      ]
+    },
+    wealth: {
+      name: '재물선', hanja: '財運線',
+      desc: '손목 부근에서 시작해 손바닥 가운데를 세로로 올라가는 선이에요. 흔히 운명선이라고도 부르며, 일과 재물의 흐름, 내가 서 있는 자리를 은유합니다. 사주에서 말하는 “돈 창고”처럼, 선 하나가 아니라 손 전체의 균형으로 보면 좋습니다.',
+      options: [
+        { id: 'long', label: '손목에서 가운데손가락까지 길게' },
+        { id: 'middle', label: '손바닥 중간에서 시작' },
+        { id: 'faint', label: '흐릿하지만 곧게 이어짐' },
+        { id: 'split', label: '여러 가닥으로 나뉨' },
+        { id: 'unsure', label: '사진이라 잘 안 보임' }
+      ]
+    }
+  };
+  var PALM_ORDER = ['life', 'head', 'heart', 'wealth'];
+  var curLine = 'life';
+  var palmSvg = document.getElementById('palmSvg');
+  var lineTabs = Array.prototype.slice.call(document.querySelectorAll('.line-tab'));
+  var plines = Array.prototype.slice.call(document.querySelectorAll('.pline'));
+  var lineTitle = document.getElementById('lineTitle');
+  var lineHanja = document.getElementById('lineHanja');
+  var lineDesc = document.getElementById('lineDesc');
+  var palmOpts = document.getElementById('palmOpts');
+
+  function renderPalmOptions(lineId) {
+    var data = PALM[lineId];
+    palmOpts.innerHTML = '';
+    data.options.forEach(function (opt) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt';
+      btn.setAttribute('data-opt', opt.id);
+      var on = store.get(K.palm(lineId, opt.id)) === '1';
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.innerHTML = '<span class="mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.6l3 3 6.6-7"/></svg></span><span class="opt-label"></span>';
+      btn.querySelector('.opt-label').textContent = opt.label;
+      btn.addEventListener('click', function () {
+        var now = btn.getAttribute('aria-pressed') !== 'true';
+        if (!now) {
+          if (!store.del(K.palm(lineId, opt.id))) { toastSaveFail(); return; } /* 저장 실패: 고른 표시를 바꾸지 않는다 */
+          btn.setAttribute('aria-pressed', 'false');
+          return;
+        }
+        /* '사진이라 잘 안 보임'은 같은 선의 다른 특징과 함께 고를 수 없다.
+           - 잘 안 보임을 고르면 같은 선의 다른 선택을 모두 푼다
+           - 다른 특징을 고르면 잘 안 보임을 먼저 푼다 */
+        var conflictIds = opt.id === 'unsure'
+          ? data.options.filter(function (o) { return o.id !== 'unsure'; }).map(function (o) { return o.id; })
+          : ['unsure'];
+        var pressed = {};
+        Array.prototype.forEach.call(palmOpts.querySelectorAll('.opt'), function (b) {
+          pressed[b.getAttribute('data-opt')] = b.getAttribute('aria-pressed') === 'true';
+        });
+        var cleared = [];
+        var okAll = true;
+        for (var i = 0; i < conflictIds.length; i++) {
+          var cid = conflictIds[i];
+          if (cid === opt.id || !pressed[cid]) continue;
+          if (!store.del(K.palm(lineId, cid))) { okAll = false; break; }
+          cleared.push(cid);
+        }
+        if (okAll && !store.set(K.palm(lineId, opt.id), '1')) okAll = false;
+        if (!okAll) {
+          /* 저장 실패: 이미 푼 선택을 되돌리고 화면 표시는 그대로 둔다 */
+          cleared.forEach(function (cid) { store.set(K.palm(lineId, cid), '1'); });
+          store.del(K.palm(lineId, opt.id));
+          toastSaveFail();
+          return;
+        }
+        btn.setAttribute('aria-pressed', 'true');
+        cleared.forEach(function (cid) {
+          var cb = palmOpts.querySelector('.opt[data-opt="' + cid + '"]');
+          if (cb) cb.setAttribute('aria-pressed', 'false');
+        });
+      });
+      palmOpts.appendChild(btn);
+    });
+  }
+  function selectLine(lineId) {
+    if (!PALM[lineId]) return;
+    curLine = lineId;
+    var data = PALM[lineId];
+    lineTitle.textContent = data.name;
+    lineHanja.textContent = data.hanja;
+    lineDesc.textContent = data.desc;
+    lineTabs.forEach(function (t) {
+      t.setAttribute('aria-pressed', t.getAttribute('data-line') === lineId ? 'true' : 'false');
+    });
+    plines.forEach(function (g) {
+      var on = g.getAttribute('data-line') === lineId;
+      g.classList.toggle('is-lit', on);
+      g.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    palmSvg.classList.add('has-sel');
+    renderPalmOptions(lineId);
+  }
+  lineTabs.forEach(function (t) {
+    t.addEventListener('click', function () { selectLine(t.getAttribute('data-line')); });
+  });
+  plines.forEach(function (g) {
+    g.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        selectLine(g.getAttribute('data-line'));
+      }
+    });
+  });
+
+  /* 손바닥 위를 누르면 누른 자리에서 가장 가까운 선을 고른다.
+     (선의 터치 영역이 서로 겹치는 곳에서도 의도한 선이 잡히도록) */
+  var lineSamples = null;
+  function buildLineSamples() {
+    lineSamples = {};
+    plines.forEach(function (g) {
+      var path = g.querySelector('.pline-stroke');
+      var pts = [];
+      var len = 0;
+      try { len = path.getTotalLength(); } catch (e) { len = 0; }
+      var N = 56;
+      for (var i = 0; i <= N; i++) {
+        var p = path.getPointAtLength(len * i / N);
+        pts.push([p.x, p.y]);
+      }
+      lineSamples[g.getAttribute('data-line')] = pts;
+    });
+  }
+  palmSvg.addEventListener('click', function (ev) {
+    var pt = palmSvg.createSVGPoint();
+    pt.x = ev.clientX;
+    pt.y = ev.clientY;
+    var ctm = palmSvg.getScreenCTM();
+    if (!ctm) return;
+    var p = pt.matrixTransform(ctm.inverse());
+    if (!lineSamples) buildLineSamples();
+    var best = null;
+    var bestD = 24 * 24;
+    PALM_ORDER.forEach(function (lid) {
+      var pts = lineSamples[lid] || [];
+      for (var i = 0; i < pts.length; i++) {
+        var dx = pts[i][0] - p.x;
+        var dy = pts[i][1] - p.y;
+        var d = dx * dx + dy * dy;
+        if (d < bestD) { bestD = d; best = lid; }
+      }
+    });
+    if (best) selectLine(best);
+  });
+
+  selectLine('life');
+
+  document.getElementById('copyPalm').addEventListener('click', function () {
+    var rows = [];
+    PALM_ORDER.forEach(function (lid) {
+      var picked = PALM[lid].options.filter(function (o) {
+        return store.get(K.palm(lid, o.id)) === '1';
+      }).map(function (o) { return o.label; });
+      if (picked.length) rows.push('· ' + PALM[lid].name + ': ' + picked.join(', '));
+    });
+    if (!rows.length) {
+      toast('고른 특징이 없어요. 내 손금과 닮은 특징을 먼저 골라 주세요.');
+      return;
+    }
+    var nowDate = getToday();
+    var dateStr = nowDate.getFullYear() + '.' + pad2(nowDate.getMonth() + 1) + '.' + pad2(nowDate.getDate());
+    var text = ['COSYNOTE · 내 손금 특징'].concat(rows).concat(['— ' + dateStr + ' 손금 셀프 기록']).join('\n');
+    var palmOutWrap = document.getElementById('palmOutWrap');
+    document.getElementById('palmOut').textContent = text;
+    palmOutWrap.hidden = false;
+    copyText(text).then(function (ok) {
+      if (ok) toast('내 손금 특징을 복사했어요. 상담 메뉴에 붙여 넣어 보내 보세요.');
+      else toast('복사가 안 되면 아래 원문을 길게 눌러 복사해 주세요.');
+    });
+  });
+
+  /* ===================== 3. 2027 질문지 ===================== */
+  var qButtons = Array.prototype.slice.call(document.querySelectorAll('.q-card'));
+  var qCountEl = document.getElementById('qCount');
+  var qAllBtn = document.getElementById('qAll');
+  var qCustomEl = document.getElementById('qCustom');
+  var qCustomSavedEl = document.getElementById('qCustomSaved');
+
+  function qSync() {
+    var n = 0;
+    qButtons.forEach(function (b) { if (b.getAttribute('aria-pressed') === 'true') n++; });
+    qCountEl.textContent = '5문항 중 ' + n + '개 선택';
+    qAllBtn.textContent = n === qButtons.length ? '전체 해제' : '전체 선택';
+    return n;
+  }
+  function applyQ(btn, on) {
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  function writeQ(btn, on) {
+    var k = K.q(btn.getAttribute('data-q'));
+    return on ? store.set(k, '1') : store.del(k);
+  }
+  function qAllOn() {
+    return qButtons.every(function (b) { return b.getAttribute('aria-pressed') === 'true'; });
+  }
+  qButtons.forEach(function (btn) {
+    applyQ(btn, store.get(K.q(btn.getAttribute('data-q'))) === '1');
+    btn.addEventListener('click', function () {
+      var on = btn.getAttribute('aria-pressed') !== 'true';
+      if (!writeQ(btn, on)) { toastSaveFail(); return; } /* 저장 실패: 선택 표시 그대로 */
+      applyQ(btn, on);
+      qSync();
+    });
+  });
+  qAllBtn.addEventListener('click', function () {
+    var turnOn = !qAllOn();
+    var targets = qButtons.filter(function (b) {
+      return (b.getAttribute('aria-pressed') === 'true') !== turnOn;
+    });
+    var applied = [];
+    var ok = true;
+    for (var i = 0; i < targets.length; i++) {
+      if (!writeQ(targets[i], turnOn)) { ok = false; break; }
+      applied.push(targets[i]);
+    }
+    if (!ok) {
+      /* 하나라도 실패하면 이미 바꾼 저장도 되돌리고 화면은 그대로 둔다 */
+      applied.forEach(function (b) { writeQ(b, !turnOn); });
+      toastSaveFail();
+      return;
+    }
+    targets.forEach(function (b) { applyQ(b, turnOn); });
+    qSync();
+  });
+  qSync();
+
+  var savedCustom = store.get(K.qCustom);
+  if (savedCustom !== null) qCustomEl.value = savedCustom.slice(0, 120);
+  bindAutoSave(
+    qCustomEl, qCustomSavedEl,
+    document.getElementById('qCustomSaveAlert'),
+    document.getElementById('qCustomRetry'),
+    document.getElementById('qCustomCopy'),
+    K.qCustom,
+    '복사할 질문이 없어요.'
+  );
+
+  document.getElementById('copyQ').addEventListener('click', function () {
+    var picked = qButtons.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; });
+    var useAll = picked.length === 0;
+    var list = useAll ? qButtons : picked;
+    var custom = qCustomEl.value.trim();
+    var out = ['[COSYNOTE · 2027 신년운세 질문지]', ''];
+    list.forEach(function (btn) {
+      var n = btn.getAttribute('data-q');
+      var title = btn.querySelector('.q-title').textContent.trim();
+      var body = btn.querySelector('.q-body').textContent.replace(/\s+/g, ' ').trim();
+      out.push(n + '. ' + title);
+      out.push('   ' + body);
+      out.push('');
+    });
+    if (custom) {
+      out.push('[내가 덧붙인 질문]');
+      out.push('   ' + custom);
+      out.push('');
+    }
+    out.push('— COSYNOTE 명리 노트');
+    var text = out.join('\n');
+    var qOutWrap = document.getElementById('qOutWrap');
+    document.getElementById('qOut').textContent = text;
+    qOutWrap.hidden = false;
+    copyText(text).then(function (ok) {
+      if (!ok) {
+        toast('복사가 안 되면 아래 원문을 길게 눌러 복사해 주세요.');
+        return;
+      }
+      toast(useAll ? '다섯 문항을 모두 담아 복사했어요. 상담 메뉴에 붙여 넣어 보내 보세요.' : '2027 질문지를 복사했어요. 상담 메뉴에 붙여 넣어 보내 보세요.');
+    });
+  });
+
+  /* ===================== 상담 메뉴로 이어 가기 (탭 이동 동선) ===================== */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-goto-menu]'), function (btn) {
+    btn.addEventListener('click', function () {
+      selectTab('4');
+      setTimeout(function () {
+        var menu = document.getElementById('menuCard');
+        if (menu) {
+          if (menu.scrollIntoView) menu.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          else menu.scrollIntoView(true);
+        }
+      }, 40);
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-goto-tab]'), function (btn) {
+    btn.addEventListener('click', function () {
+      selectTab(btn.getAttribute('data-goto-tab'));
+    });
+  });
+
+  /* ===================== 카카오톡 오픈채팅 링크 (한 곳만 바꾸면 됨) =====================
+     최종 오픈채팅·채널 URL을 받으면 아래 KAKAO_URL 값 하나만 교체하면
+     [data-kakao-link] 버튼 모두에 한 번에 적용된다. */
+  var KAKAO_URL = 'https://open.kakao.com/o/sjTOGj3i';
+  var KAKAO_READY = /^https:\/\//.test(KAKAO_URL);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-kakao-link]'), function (el) {
+    if (KAKAO_READY) {
+      el.setAttribute('href', KAKAO_URL);
+      el.removeAttribute('data-kakao-pending');
+      el.removeAttribute('aria-disabled');
+    } else {
+      el.setAttribute('href', '#');
+      el.setAttribute('data-kakao-pending', 'true');
+      el.setAttribute('aria-disabled', 'true');
+      el.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        toast('오픈채팅 링크를 준비 중이에요. 곧 열려요.');
+      });
+    }
+  });
+  /* 최신 클립보드 API는 앱 화면(안드로이드 웹뷰·아이폰)에서 막혀 있어 쓰지 않는다.
+     버튼이 안 열릴 때를 대비해, 아래 주소(p.kakao-url)를 길게 눌러 직접 복사하도록 둔다. */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-kakao-url]'), function (el) {
+    if (KAKAO_READY) el.textContent = KAKAO_URL;
+  });
+  var kakaoNote = document.getElementById('kakaoLinkNote');
+  if (kakaoNote) kakaoNote.hidden = KAKAO_READY;
+
+  /* ===================== 시작 탭 복원 (sessionStorage: 이 화면의 상태) ===================== */
+  var startTab = '1';
+  try {
+    var st = sessionStorage.getItem('cosynote.saju.tab');
+    if (st && document.getElementById('panel-' + st)) startTab = st;
+  } catch (e) {}
+  selectTab(startTab, { scroll: false });
+})();
+</script>
+</body>
+</html>
