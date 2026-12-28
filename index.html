@@ -1114,7 +1114,8 @@ h1, h2, h3, p, ol, ul { margin: 0; }
 
         <div>
           <label class="field-label" for="memo">오늘의 한 줄 메모</label>
-          <textarea class="memo" id="memo" rows="2" maxlength="200" placeholder="짧게라도 괜찮아요. 오늘의 공기를 한 줄로." style="margin-top:6px"></textarea>
+          <textarea class="memo" id="memo" aria-describedby="memoWhere" rows="2" maxlength="200" placeholder="짧게라도 괜찮아요. 오늘의 공기를 한 줄로." style="margin-top:6px"></textarea>
+          <p class="helper" id="memoWhere">메모는 이 기기에만 저장돼요. 브라우저 기록을 지우면 함께 사라져요.</p>
           <p class="saved" id="memoSaved" aria-live="polite"></p>
           <div class="save-alert" id="memoSaveAlert" role="alert" hidden>
             <p class="save-alert-msg" id="memoSaveAlertMsg">저장하지 못했어요. 입력한 내용은 이 화면에 그대로 있어요. 저장 공간이 가득 찼거나 시크릿 모드일 수 있으니, 복사해 두거나 잠시 뒤 다시 저장을 눌러 주세요.</p>
@@ -1247,7 +1248,7 @@ h1, h2, h3, p, ol, ul { margin: 0; }
 
     <div class="actions">
       <button class="btn btn-outline btn-block" id="copyPalm" type="button">내 손금 특징 복사</button>
-      <p class="helper">고른 특징이 오픈채팅이나 상담에 바로 붙여 넣기 좋은 문장으로 정리돼요. 복사한 내용은 상담 메뉴에 그대로 붙여 넣어 보내면 돼요.</p>
+      <p class="helper">고른 특징이 오픈채팅이나 상담에 바로 붙여 넣기 좋은 문장으로 정리돼요. 복사한 내용은 카카오톡 상담 채팅에 그대로 붙여 넣어 보내면 돼요.</p>
       <div class="copy-out-wrap" id="palmOutWrap" hidden>
         <p class="copy-out-label">손금 특징 원문 <span>길게 눌러 직접 복사해도 돼요</span></p>
         <pre class="copy-out" id="palmOut" tabindex="0"></pre>
@@ -1916,7 +1917,11 @@ h1, h2, h3, p, ol, ul { margin: 0; }
   var memoEl = document.getElementById('memo');
   var memoSavedEl = document.getElementById('memoSaved');
   var memoAlertEl = document.getElementById('memoSaveAlert');
+  /* 메모는 쓰기 시작한 날짜(memoDay)에 저장한다. 자정을 넘겨 이어 쓴 글이 다음 날 메모로 옮겨 가지 않게 한다. */
+  var memoDay = TODAY_KEY;
+  var memoLastInput = 0;
   function loadMemoForDay() {
+    memoDay = TODAY_KEY;
     var savedMemo = store.get(K.memo(TODAY_KEY));
     memoEl.value = savedMemo !== null ? savedMemo.slice(0, 200) : '';
     memoSavedEl.classList.remove('show');
@@ -1929,7 +1934,7 @@ h1, h2, h3, p, ol, ul { margin: 0; }
     memoAlertEl,
     document.getElementById('memoRetry'),
     document.getElementById('memoCopy'),
-    function () { syncToday({ reloadMemo: false }); return K.memo(TODAY_KEY); },
+    function () { memoLastInput = Date.now(); return K.memo(memoDay); },
     '복사할 메모가 없어요.'
   );
 
@@ -1940,20 +1945,33 @@ h1, h2, h3, p, ol, ul { margin: 0; }
   function syncToday(opts) {
     var now = getToday();
     var key = dateKey(now);
-    if (key === TODAY_KEY) return false;
-    TODAY = now;
-    TODAY_KEY = key;
-    renderIljin();
-    initOracle();
-    syncStampUI(false);
-    if (!opts || opts.reloadMemo !== false) loadMemoForDay();
-    return true;
+    var changed = key !== TODAY_KEY;
+    if (changed) {
+      TODAY = now;
+      TODAY_KEY = key;
+      renderIljin();
+      initOracle();
+      syncStampUI(false);
+    }
+    syncMemoDay(!!(opts && opts.returned));
+    return changed;
   }
+  /* 날짜가 바뀌면 새 날짜 메모를 연다. 단,
+     - 저장하지 못한 글이 화면에 있으면 지우지 않고 기다린다
+     - 지금 쓰는 중이면(2분 안에 입력) 다 쓰고 칸을 벗어날 때까지 기다린다 */
+  function syncMemoDay(returned) {
+    if (memoDay === TODAY_KEY) return;
+    if (memoAlertEl && !memoAlertEl.hidden) return;
+    if (!returned && document.activeElement === memoEl && Date.now() - memoLastInput < 120000) return;
+    loadMemoForDay();
+  }
+  memoEl.addEventListener('blur', function () { syncToday(); });
+  document.getElementById('memoRetry').addEventListener('click', function () { syncToday(); });
   document.addEventListener('visibilitychange', function () {
-    if (document.visibilityState !== 'hidden') syncToday();
+    if (document.visibilityState !== 'hidden') syncToday({ returned: true });
   });
-  window.addEventListener('focus', function () { syncToday(); });
-  window.addEventListener('pageshow', function () { syncToday(); });
+  window.addEventListener('focus', function () { syncToday({ returned: true }); });
+  window.addEventListener('pageshow', function () { syncToday({ returned: true }); });
   setInterval(function () { syncToday(); }, 30000);
 
   /* ===================== 2. 손금 셀프 보기 ===================== */
@@ -2013,6 +2031,8 @@ h1, h2, h3, p, ol, ul { margin: 0; }
   var lineDesc = document.getElementById('lineDesc');
   var palmOpts = document.getElementById('palmOpts');
 
+  /* 선택이 바뀌면 전에 복사한 원문은 더 이상 맞지 않으므로 숨긴다. */
+  function hidePalmOut() { document.getElementById('palmOutWrap').hidden = true; }
   function renderPalmOptions(lineId) {
     var data = PALM[lineId];
     palmOpts.innerHTML = '';
@@ -2030,6 +2050,7 @@ h1, h2, h3, p, ol, ul { margin: 0; }
         if (!now) {
           if (!store.del(K.palm(lineId, opt.id))) { toastSaveFail(); return; } /* 저장 실패: 고른 표시를 바꾸지 않는다 */
           btn.setAttribute('aria-pressed', 'false');
+          hidePalmOut();
           return;
         }
         /* '사진이라 잘 안 보임'은 같은 선의 다른 특징과 함께 고를 수 없다.
@@ -2059,6 +2080,7 @@ h1, h2, h3, p, ol, ul { margin: 0; }
           return;
         }
         btn.setAttribute('aria-pressed', 'true');
+        hidePalmOut();
         cleared.forEach(function (cid) {
           var cb = palmOpts.querySelector('.opt[data-opt="' + cid + '"]');
           if (cb) cb.setAttribute('aria-pressed', 'false');
@@ -2158,7 +2180,7 @@ h1, h2, h3, p, ol, ul { margin: 0; }
     document.getElementById('palmOut').textContent = text;
     palmOutWrap.hidden = false;
     copyText(text).then(function (ok) {
-      if (ok) toast('내 손금 특징을 복사했어요. 상담 메뉴에 붙여 넣어 보내 보세요.');
+      if (ok) toast('내 손금 특징을 복사했어요. 카카오톡 상담 채팅에 붙여 넣어 보내 보세요.');
       else toast('복사가 안 되면 아래 원문을 길게 눌러 복사해 주세요.');
     });
   });
@@ -2258,7 +2280,7 @@ h1, h2, h3, p, ol, ul { margin: 0; }
         toast('복사가 안 되면 아래 원문을 길게 눌러 복사해 주세요.');
         return;
       }
-      toast(useAll ? '다섯 문항을 모두 담아 복사했어요. 상담 메뉴에 붙여 넣어 보내 보세요.' : '2027 질문지를 복사했어요. 상담 메뉴에 붙여 넣어 보내 보세요.');
+      toast(useAll ? '다섯 문항을 모두 담아 복사했어요. 카카오톡 상담 채팅에 붙여 넣어 보내 보세요.' : '2027 질문지를 복사했어요. 카카오톡 상담 채팅에 붙여 넣어 보내 보세요.');
     });
   });
 
